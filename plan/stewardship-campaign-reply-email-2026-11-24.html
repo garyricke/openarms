@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RE: Idea for Open Arms</title></head>
+<body style="margin:0; padding:24px; background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a2535; line-height:1.6;">
+  <div class="copy-control" style="max-width:600px; margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+    <button id="copy-btn" onclick="copyEmail()" style="display:inline-flex; align-items:center; gap:8px; background:#0362BC; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy email
+    </button>
+    <span id="copy-status" style="font-size:13px; color:#4a5568;">Click, then paste into your email (formatting included).</span>
+  </div>
+  <div id="email-body" style="max-width:600px; margin:0; background:#ffffff;">
+    <p style="margin:0 0 16px;">Hi Heather,</p>
+    <p style="margin:0 0 16px;">Thank you for your patience, and yes, Chena Hot Springs was wonderful. I love this idea, and I&rsquo;d be glad to help with both the page and the&nbsp;flier.</p>
+    <p style="margin:0 0 16px;">Here&rsquo;s how I picture it working:</p>
+
+    <p style="margin:0 0 6px;"><b>1. A &ldquo;Support Open Arms&rdquo; page</b></p>
+    <p style="margin:0 0 16px;">A new page on the Open Arms site with a short address ending in <b>&ldquo;/give&rdquo;</b>, which is easy to print on a flier and say out loud. It would tell the story in a few short sections: what Open Arms has meant to families since 2000, why the reserve fund matters, and how to give. Visitors could give by Venmo with one tap on a phone or by scanning a QR code, and the page would also explain how to mail a check. I&rsquo;d add a &ldquo;Support Us&rdquo; link to the site menu so current families see it&nbsp;too.</p>
+
+    <p style="margin:0 0 6px;"><b>2. A holiday flier for alumni families</b></p>
+    <p style="margin:0 0 16px;">A warm, one-page flier with a photo of the children, a short message about the good start and faith foundation their child received at Open Arms, and a QR code that goes straight to the giving page. I&rsquo;d deliver a print-ready PDF for mailing and a version sized for email and Facebook, so you can send it any way you&nbsp;like.</p>
+
+    <p style="margin:0 0 6px;"><b>3. Optional: a goal tracker</b></p>
+    <p style="margin:0 0 16px;">If the board has a dollar goal in mind, the page could show progress toward it (for example, &ldquo;$6,200 of $10,000 raised&rdquo;). It gives people a reason to come back and share it. Staff would update the number&nbsp;themselves.</p>
+
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 16px;"><tr>
+      <td bgcolor="#fdf3dc" style="background-color:#fdf3dc; padding:14px 18px;">
+        <p style="margin:0 0 8px;"><b>To get started, I&rsquo;ll need a few things from the board:</b></p>
+        <ul style="margin:0; padding-left:20px;">
+          <li style="margin:0 0 4px;"><b>The Venmo account</b> donations should go to. Venmo offers charity profiles for registered nonprofits, which are set up differently from personal accounts, so it&rsquo;s worth confirming which one you&rsquo;ll&nbsp;use.</li>
+          <li style="margin:0 0 4px;"><b>Check details:</b> who checks should be made out to and the mailing address, and whether gifts are tax-deductible through&nbsp;Zion.</li>
+          <li style="margin:0 0 4px;"><b>A campaign name and goal</b>, if you have them (no problem if&nbsp;not).</li>
+          <li style="margin:0 0 4px;"><b>A few words from an alumni family</b>, if anyone comes to mind. A short quote does a lot on both the page and the&nbsp;flier.</li>
+          <li style="margin:0;"><b>Who should get questions</b> from donors (a name and&nbsp;email).</li>
+        </ul>
+      </td></tr></table>
+
+    <p style="margin:0 0 16px;">Once I have those, I can have a draft of the page and flier ready for you to review within a few days, so everything is ready well before&nbsp;Christmas.</p>
+    <p style="margin:0 0 16px;">On cost, it&rsquo;s a small project, and I&rsquo;ll send a quick quote for both pieces so the board can look it&nbsp;over.</p>
+    <p style="margin:0 0 16px;">Thank you for thinking of me for this. It&rsquo;s a great way to invite families to give back to a place that meant so much to&nbsp;them.</p>
+    <p style="margin:0;">Blessings,</p>
+    <p style="margin:0;">Gary Ricke</p>
+    <p style="margin:0; color:#4a5568;">Orbis Design</p>
+  </div>
+<script>
+  function setStatus(m,ok){var s=document.getElementById('copy-status');s.textContent=m;s.style.color=ok?'#1a7f37':'#b42318';}
+  function selectFallback(el){try{var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();setStatus(ok?'✓ Copied — paste into your email':'Press ⌘C to copy the selected email',ok);}catch(e){setStatus('Select the email and press ⌘C',false);}}
+  function copyEmail(){var el=document.getElementById('email-body');if(navigator.clipboard&&window.ClipboardItem){var d=[new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})];navigator.clipboard.write(d).then(function(){setStatus('✓ Copied — paste into your email (formatting included)',true);},function(){selectFallback(el);});}else{selectFallback(el);}}
+</script>
+</body></html>

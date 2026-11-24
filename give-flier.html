@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Holiday Giving Flier · Open Arms Child Development Center</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://openarmsfairbanks.org/give-flier" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:#7BC07E; --green-d:#2F8033; --blue:#2A71B0; --blue-d:#1E5A8E;
+      --red:#E94E41; --yellow:#FFD43B; --black:#1A1A1A; --cream:#F9F6F0; --gray:#6B7280; --venmo:#008CFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--black); background: #E9EDF2; line-height: 1.5; }
+    h1,h2,h3 { font-family: 'Nunito', sans-serif; text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .sample { outline: 2px dashed rgba(233,160,0,0.9); outline-offset: 3px; border-radius: 4px; }
+    .sample-tag { display: inline-block; background: var(--yellow); color: #4A3B00; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; vertical-align: middle; white-space: nowrap; }
+    body.hide-samples .sample { outline: none; }
+    body.hide-samples .sample-tag { display: none; }
+
+    /* ── TOOLBAR (screen only) ─────────────────────────── */
+    .toolbar { position: sticky; top: 0; z-index: 10; background: var(--yellow); color: #3D3200; }
+    .toolbar .in { max-width: 1320px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    .toolbar strong { font-family: 'Nunito', sans-serif; font-weight: 900; }
+    .toolbar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .toolbar button, .toolbar a.tb { display: inline-flex; align-items: center; gap: 6px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 13px; background: rgba(0,0,0,0.08); color: #3D3200; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; text-decoration: none; }
+    .toolbar button.primary { background: var(--black); color: #fff; }
+    .toolbar button:hover, .toolbar a.tb:hover { background: rgba(0,0,0,0.16); }
+    .toolbar button.primary:hover { background: #000; }
+    .toolbar svg { width: 16px; height: 16px; }
+
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 36px 24px 72px; }
+    .intro { max-width: 760px; margin-bottom: 28px; }
+    .intro h1 { font-size: 28px; font-weight: 900; margin-bottom: 6px; }
+    .intro p { color: #4B5563; }
+    .label { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin: 0 0 12px; }
+    .stage { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: start; }
+
+    /* ── PRINT FLIER: US Letter 8.5in × 11in ───────────── */
+    .flier { width: 8.5in; height: 11in; background: #fff; box-shadow: 0 10px 40px rgba(15,30,50,0.18); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .f-photo { position: relative; height: 4.15in; flex: none; }
+    .f-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+    .f-photo .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,90,142,0) 45%, rgba(30,90,142,0.55) 100%); }
+    .f-logo { position: absolute; top: 0.32in; left: 0.42in; background: #fff; border-radius: 14px; padding: 9px 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+    .f-logo img { height: 0.5in; }
+    .f-badge { position: absolute; right: 0.42in; bottom: -0.32in; background: var(--red); color: #fff; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 18px; border-radius: 999px; box-shadow: 0 6px 18px rgba(233,78,65,0.35); }
+    .f-body { padding: 0.5in 0.55in 0; flex: 1; display: flex; flex-direction: column; }
+    .f-kicker { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+    .f-body h2 { font-size: 38px; line-height: 1.06; font-weight: 900; color: var(--black); margin-bottom: 14px; }
+    .f-body h2 em { font-style: normal; color: var(--blue); }
+    .f-body .msg { font-size: 14.5px; line-height: 1.6; color: #374151; margin-bottom: 14px; }
+    .f-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 4px 0 0; }
+    .f-pillar { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.4; color: #374151; }
+    .f-pillar .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; color: #fff; display: grid; place-items: center; }
+    .f-pillar .ic svg { width: 17px; height: 17px; }
+    .f-pillar b { display: block; font-family: 'Nunito', sans-serif; font-size: 13.5px; color: var(--black); }
+    .f-give { margin-top: auto; background: var(--cream); border-top: 6px solid var(--green); display: grid; grid-template-columns: 1.55in 1fr 1.6in; gap: 0.3in; align-items: center; padding: 0.3in 0.55in 0.26in; }
+    .f-qr { background: #fff; border-radius: 14px; padding: 10px; color: var(--black); text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .f-qr svg { width: 100%; height: auto; display: block; }
+    .f-qr small { display: block; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); margin-top: 6px; }
+    .f-how h3 { font-size: 21px; font-weight: 900; line-height: 1.15; margin-bottom: 6px; }
+    .f-how p { font-size: 13px; line-height: 1.5; color: #374151; }
+    .f-how .url { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 17px; color: var(--blue); margin: 4px 0 6px; }
+    .f-other { font-size: 11.5px; line-height: 1.5; color: #4B5563; border-left: 2px solid #E2DACB; padding-left: 0.18in; }
+    .f-other b { display: block; font-family: 'Nunito', sans-serif; font-size: 12px; color: var(--black); margin-top: 6px; }
+    .f-other b:first-child { margin-top: 0; }
+    .f-other .venmo { color: var(--venmo); font-weight: 700; }
+    .f-foot { background: var(--blue); color: #fff; text-align: center; padding: 9px 0.5in; font-size: 11px; line-height: 1.45; }
+    .f-foot i { opacity: 0.9; }
+
+    /* ── SOCIAL SQUARE: 1080 × 1080 shown at 50% ───────── */
+    .social-scale { width: 400px; height: 400px; overflow: hidden; border-radius: 6px; box-shadow: 0 10px 40px rgba(15,30,50,0.18); }
+    .social { width: 1080px; height: 1080px; transform: scale(0.37037); transform-origin: 0 0; position: relative; color: #fff; overflow: hidden; background: var(--blue-d); }
+    .social img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .social .ov { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,90,142,0.15) 0%, rgba(30,90,142,0.55) 38%, rgba(22,66,104,0.96) 64%); }
+    .social .content { position: absolute; left: 72px; right: 72px; bottom: 64px; }
+    .social .logo { position: absolute; top: 56px; left: 64px; background: #fff; border-radius: 24px; padding: 16px 24px; }
+    .social .logo img { height: 72px; }
+    .social .tag { display: inline-block; background: var(--red); font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 3px; text-transform: uppercase; padding: 12px 26px; border-radius: 999px; margin-bottom: 24px; }
+    .social h2 { font-size: 84px; line-height: 1.02; font-weight: 900; margin-bottom: 22px; }
+    .social h2 em { font-style: normal; color: var(--yellow); }
+    .social p { font-size: 32px; line-height: 1.4; opacity: 0.95; margin-bottom: 34px; max-width: 820px; }
+    .social .give-row { display: flex; align-items: center; gap: 28px; }
+    .social .qr { width: 170px; background: #fff; padding: 14px; border-radius: 18px; color: var(--black); flex: none; }
+    .social .qr svg { width: 100%; height: auto; display: block; }
+    .social .url { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 46px; line-height: 1.1; }
+    .social .url small { display: block; font-size: 26px; font-weight: 700; opacity: 0.85; margin-bottom: 6px; }
+
+    .notes { background: #fff; border-radius: 14px; padding: 20px 22px; font-size: 14px; color: #374151; margin-top: 24px; max-width: 400px; }
+    .notes h3 { font-size: 16px; font-weight: 900; margin-bottom: 8px; }
+    .notes ul { padding-left: 18px; display: grid; gap: 6px; }
+
+    @media (max-width: 1300px) { .stage { grid-template-columns: 1fr; } .notes { max-width: 640px; } }
+    @media (max-width: 900px) {
+      .flier-scale { width: calc(8.5in * 0.5); height: calc(11in * 0.5); overflow: hidden; }
+      .flier-scale .flier { transform: scale(0.5); transform-origin: 0 0; }
+      .social-scale { width: 324px; height: 324px; }
+      .social { transform: scale(0.3); }
+    }
+
+    /* ── PRINT: only the letter flier, edge to edge ────── */
+    @page { size: letter; margin: 0; }
+    @media print {
+      html, body { width: 8.5in; height: 11in; overflow: hidden; }
+      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toolbar, .intro, .label, .social-col, .notes { display: none !important; }
+      .wrap { padding: 0; max-width: none; }
+      .stage { display: block; }
+      .flier-scale { width: auto; height: auto; overflow: visible; }
+      .flier { box-shadow: none; transform: none !important; }
+      .sample { outline: none; }
+      .sample-tag { display: none; }
+      .flier * { box-shadow: none !important; }
+      .f-qr { border: 1px solid #E2DACB; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="in">
+    <span><strong>Concept preview.</strong> Items marked <span class="sample-tag" style="font-size:10px">Sample</span> need real details from the board.</span>
+    <span class="actions">
+      <button type="button" class="primary" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print or save as PDF
+      </button>
+      <button type="button" id="toggle-samples" aria-pressed="false">Hide markers</button>
+      <a class="tb" href="give">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        Giving page
+      </a>
+    </span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="intro">
+    <h1>Holiday giving flier for alumni families</h1>
+    <p>A letter-size flier for mailing or handing out, and a square version for Facebook and email. The QR code opens the giving page. Use &ldquo;Print or save as PDF&rdquo; for the print version; the sample markers are left off the&nbsp;printout.</p>
+  </div>
+
+  <div class="stage">
+    <!-- PRINT FLIER -->
+    <div>
+      <p class="label">Print &middot; 8.5 &times; 11&nbsp;in</p>
+      <div class="flier-scale">
+        <article class="flier" aria-label="Printable flier">
+          <div class="f-photo">
+            <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_1700/v1795548040/openarms/give-welcome.jpg" alt="A parent and child arrive at Open Arms and are welcomed at the door" />
+            <div class="shade"></div>
+            <div class="f-logo"><img src="images/open-arms-logo-black-letters-with-tag.png" alt="Open Arms Child Development Center" /></div>
+            <div class="f-badge sample"><span data-config="campaignName">Keep Our Arms Open</span> &middot; Holiday&nbsp;2026</div>
+          </div>
+          <div class="f-body">
+            <div class="f-kicker">To our Open Arms alumni&nbsp;families</div>
+            <h2>You gave them a good start. Help us give the next child <em>one&nbsp;too.</em></h2>
+            <p class="msg">Your child&rsquo;s first classroom was a place of learning, laughter and faith. For more than 25&nbsp;years, Open Arms has nurtured Fairbanks children in body, mind and spirit and shown them the love of Jesus every day. This holiday season, would you help us build a reserve fund that keeps our doors open for the families still to&nbsp;come?</p>
+            <div class="f-pillars">
+              <div class="f-pillar"><span class="ic" style="background:var(--green-d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span><span><b>A good start</b>Ready for school and&nbsp;beyond</span></div>
+              <div class="f-pillar"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v6"/><path d="M9 9h6"/></svg></span><span><b>A faith foundation</b>Prayer and Bible stories every&nbsp;day</span></div>
+              <div class="f-pillar"><span class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span><b>The love of Jesus</b>Every child known by&nbsp;name</span></div>
+            </div>
+          </div>
+          <div class="f-give">
+            <div class="f-qr">
+              <svg role="img" aria-label="QR code: openarmsfairbanks.org/give" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="currentColor" d="M0 0.5h7m2 0h2m3 0h1m2 0h3m2 0h7m-29 1h1m5 0h1m2 0h2m5 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m4 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m7 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m5 0h1m1 0h1m1 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h1m1 0h1m1 0h5m-20 1h1m2 0h1m1 0h2m1 0h3m3 0h1m1 0h1m4 0h1m1 0h1m-22 1h2m1 0h1m1 0h3m2 0h2m1 0h1m1 0h2m1 0h3m2 0h1m2 0h1m-28 1h1m1 0h2m1 0h3m2 0h4m1 0h5m4 0h3m-28 1h1m1 0h2m3 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m-28 1h1m1 0h1m2 0h2m1 0h1m1 0h2m2 0h1m1 0h3m2 0h2m2 0h1m1 0h2m-26 1h1m4 0h1m1 0h1m2 0h2m4 0h2m-20 1h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h5m-28 1h3m1 0h1m1 0h2m1 0h2m4 0h2m1 0h1m1 0h2m2 0h1m1 0h1m-28 1h3m3 0h1m1 0h1m2 0h3m2 0h2m2 0h2m5 0h1m-25 1h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m1 0h1m2 0h1m-29 1h1m3 0h4m2 0h2m2 0h1m2 0h1m3 0h1m2 0h1m2 0h2m-27 1h2m1 0h1m1 0h4m3 0h5m3 0h2m3 0h2m-29 1h1m1 0h1m2 0h3m1 0h1m5 0h2m3 0h5m1 0h1m-19 1h1m1 0h3m1 0h1m1 0h5m3 0h1m1 0h3m-29 1h7m4 0h1m4 0h3m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m3 0h5m-29 1h1m1 0h3m1 0h1m4 0h2m3 0h2m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h2m3 0h1m2 0h1m1 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h2m8 0h1m1 0h1m2 0h3m1 0h1m-29 1h1m5 0h1m2 0h3m1 0h1m2 0h6m2 0h1m2 0h1m-28 1h7m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h4m1 0h1m1 0h1"/></svg>
+
+              <small>Scan to give</small>
+            </div>
+            <div class="f-how">
+              <h3>Give in a minute from your&nbsp;phone</h3>
+              <p>Scan the code with your camera, or&nbsp;visit</p>
+              <div class="url">openarmsfairbanks.org/give</div>
+              <p>Every gift, every size, makes a&nbsp;difference.</p>
+            </div>
+            <div class="f-other sample">
+              <b>Venmo <span class="sample-tag">Sample</span></b>
+              <span class="venmo" data-config="venmoHandleDisplay">@OpenArms-Fairbanks</span>
+              <b>By check <span class="sample-tag">Sample</span></b>
+              Payable to Zion Lutheran Church, memo &ldquo;Open&nbsp;Arms&rdquo;<br>2980 Davis&nbsp;Road<br>Fairbanks, AK&nbsp;99709
+            </div>
+          </div>
+          <div class="f-foot">
+            <i>&ldquo;Train a child in the way he should go, and when he is old he will not turn from&nbsp;it.&rdquo; Proverbs&nbsp;22:6</i><br>
+            Open Arms Child Development Center &middot; A Ministry of Zion Lutheran Church &middot; (907)&nbsp;456-7660
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- SOCIAL SQUARE -->
+    <div class="social-col">
+      <p class="label">Facebook &amp; email &middot; 1080 &times; 1080</p>
+      <div class="social-scale">
+        <div class="social" aria-label="Square social image">
+          <img class="bg" src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_1200/v1795548043/openarms/give-classroom.jpg" alt="" />
+          <div class="ov"></div>
+          <div class="logo"><img src="images/open-arms-logo-black-letters-with-tag.png" alt="Open Arms Child Development Center" /></div>
+          <div class="content">
+            <span class="tag sample"><span data-config="campaignName">Keep Our Arms Open</span></span>
+            <h2>You gave them a good start. Help us give the next child <em>one&nbsp;too.</em></h2>
+            <p>This holiday season, help keep Open Arms strong for the families still to&nbsp;come.</p>
+            <div class="give-row">
+              <div class="qr"><svg role="img" aria-label="QR code: openarmsfairbanks.org/give" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="currentColor" d="M0 0.5h7m2 0h2m3 0h1m2 0h3m2 0h7m-29 1h1m5 0h1m2 0h2m5 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m4 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m7 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m5 0h1m1 0h1m1 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h1m1 0h1m1 0h5m-20 1h1m2 0h1m1 0h2m1 0h3m3 0h1m1 0h1m4 0h1m1 0h1m-22 1h2m1 0h1m1 0h3m2 0h2m1 0h1m1 0h2m1 0h3m2 0h1m2 0h1m-28 1h1m1 0h2m1 0h3m2 0h4m1 0h5m4 0h3m-28 1h1m1 0h2m3 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m-28 1h1m1 0h1m2 0h2m1 0h1m1 0h2m2 0h1m1 0h3m2 0h2m2 0h1m1 0h2m-26 1h1m4 0h1m1 0h1m2 0h2m4 0h2m-20 1h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h5m-28 1h3m1 0h1m1 0h2m1 0h2m4 0h2m1 0h1m1 0h2m2 0h1m1 0h1m-28 1h3m3 0h1m1 0h1m2 0h3m2 0h2m2 0h2m5 0h1m-25 1h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m1 0h1m2 0h1m-29 1h1m3 0h4m2 0h2m2 0h1m2 0h1m3 0h1m2 0h1m2 0h2m-27 1h2m1 0h1m1 0h4m3 0h5m3 0h2m3 0h2m-29 1h1m1 0h1m2 0h3m1 0h1m5 0h2m3 0h5m1 0h1m-19 1h1m1 0h3m1 0h1m1 0h5m3 0h1m1 0h3m-29 1h7m4 0h1m4 0h3m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m3 0h5m-29 1h1m1 0h3m1 0h1m4 0h2m3 0h2m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h2m3 0h1m2 0h1m1 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h2m8 0h1m1 0h1m2 0h3m1 0h1m-29 1h1m5 0h1m2 0h3m1 0h1m2 0h6m2 0h1m2 0h1m-28 1h7m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h4m1 0h1m1 0h1"/></svg>
+</div>
+              <div class="url"><small>Give in a minute</small>openarmsfairbanks.org/give</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <h3>Notes for the board</h3>
+        <ul>
+          <li>The photos are placeholders. A real photo of Open Arms children (with parent permission) will make this much more personal, so please send one or two if you&nbsp;can.</li>
+          <li>The QR code opens the giving page, which is password-protected while we review it. It will work for everyone once the page goes&nbsp;live.</li>
+          <li>Once the wording is final, Gary will send a print-ready PDF and a downloadable image for Facebook and&nbsp;email.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Keep in step with the CAMPAIGN settings on the giving page (give.html). SAMPLE values. */
+  const CAMPAIGN = { campaignName: 'Keep Our Arms Open', venmoHandle: 'OpenArms-Fairbanks' };
+  const bindLast = t => t.replace(/ (?=\S+$)/, ' ');
+  document.querySelectorAll('[data-config="campaignName"]').forEach(el => el.textContent = bindLast(CAMPAIGN.campaignName));
+  document.querySelectorAll('[data-config="venmoHandleDisplay"]').forEach(el => el.textContent = '@' + CAMPAIGN.venmoHandle);
+
+  const tog = document.getElementById('toggle-samples');
+  tog.addEventListener('click', () => {
+    const hidden = document.body.classList.toggle('hide-samples');
+    tog.textContent = hidden ? 'Show markers' : 'Hide markers';
+    tog.setAttribute('aria-pressed', hidden);
+  });
+</script>
+</body>
+</html>

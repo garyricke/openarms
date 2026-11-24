@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support Open Arms · Open Arms Child Development Center</title>
+  <meta name="description" content="Help keep Open Arms strong for the next generation of Fairbanks families. Give by Venmo or by check." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://openarmsfairbanks.org/give" />
+
+  <link rel="icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --green:  #7BC07E;
+      --green-d:#2F8033;
+      --blue:   #2A71B0;
+      --blue-d: #1E5A8E;
+      --red:    #E94E41;
+      --yellow: #FFD43B;
+      --black:  #1A1A1A;
+      --cream:  #F9F6F0;
+      --white:  #FFFFFF;
+      --gray:   #6B7280;
+      --line:   #E5E7EB;
+      --venmo:  #008CFF;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+      --radius: 16px;
+      --nav-h:  72px;
+      --bar-h:  44px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--bar-h) + 16px); }
+    body { font-family: 'Open Sans', sans-serif; color: var(--black); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+    h1,h2,h3,h4 { font-family: 'Nunito', sans-serif; text-wrap: balance; }
+    p, li, blockquote { text-wrap: pretty; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 88px 0; }
+    .section-label { font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+    .section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 900; line-height: 1.15; margin-bottom: 16px; }
+    .section-sub { font-size: 18px; color: var(--gray); line-height: 1.7; max-width: 640px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 16px; transition: transform 0.2s, box-shadow 0.2s; border: 0; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-venmo { background: var(--venmo); color: #fff; }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+
+    /* Sample-content marker: shows the board what still needs real details */
+    .sample { position: relative; outline: 2px dashed rgba(233,160,0,0.85); outline-offset: 4px; border-radius: 6px; }
+    .sample-tag { display: inline-flex; align-items: center; gap: 4px; background: var(--yellow); color: #4A3B00; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; vertical-align: middle; white-space: nowrap; }
+    body.hide-samples .sample { outline: none; }
+    body.hide-samples .sample-tag { display: none; }
+
+    /* ── PREVIEW BAR ─────────────────────────────────────── */
+    #preview-bar { position: fixed; top: 0; left: 0; right: 0; height: var(--bar-h); z-index: 1100; background: var(--yellow); color: #3D3200; display: flex; align-items: center; font-size: 13.5px; }
+    #preview-bar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
+    #preview-bar strong { font-family: 'Nunito', sans-serif; font-weight: 900; }
+    #preview-bar .msg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #preview-bar .actions { display: flex; gap: 8px; flex: none; }
+    #preview-bar button, #preview-bar a { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12.5px; background: rgba(0,0,0,0.08); color: #3D3200; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+    #preview-bar button:hover, #preview-bar a:hover { background: rgba(0,0,0,0.16); }
+
+    /* ── NAV (matches main site) ─────────────────────────── */
+    #nav { position: fixed; top: var(--bar-h); left: 0; right: 0; z-index: 1000; height: var(--nav-h); background: rgba(42,113,176,0.97); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.15); display: flex; align-items: center; }
+    #nav .container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    #nav-logo img { height: 44px; }
+    #nav-links { display: flex; align-items: center; gap: 28px; }
+    #nav-links a { color: rgba(255,255,255,0.9); font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; transition: color 0.2s; }
+    #nav-links a:hover { color: var(--yellow); }
+    #nav-links a.active { color: var(--yellow); position: relative; }
+    #nav-links a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; border-radius: 3px; background: var(--yellow); }
+    #nav-cta { background: var(--red); color: #fff; padding: 10px 22px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; }
+    #hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; background: none; border: 0; cursor: pointer; }
+    #hamburger span { width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+    #mobile-menu { display: none; position: fixed; top: calc(var(--nav-h) + var(--bar-h)); left: 0; right: 0; background: var(--blue); padding: 24px; z-index: 999; flex-direction: column; gap: 20px; }
+    #mobile-menu a { color: #fff; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 18px; }
+    #mobile-menu.open { display: flex; }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    #hero { position: relative; min-height: 640px; padding: calc(var(--nav-h) + var(--bar-h) + 72px) 0 96px; display: flex; align-items: center; color: #fff; overflow: hidden; }
+    #hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    #hero .overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, rgba(30,90,142,0.94) 0%, rgba(42,113,176,0.82) 45%, rgba(26,26,26,0.25) 100%); }
+    #hero .container { position: relative; z-index: 2; }
+    #hero .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 6px 14px; border-radius: 999px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 22px; }
+    #hero .eyebrow svg { width: 16px; height: 16px; color: var(--yellow); }
+    #hero h1 { font-size: clamp(38px, 6vw, 64px); font-weight: 900; line-height: 1.05; max-width: 720px; margin-bottom: 20px; }
+    #hero h1 em { font-style: normal; color: var(--yellow); }
+    #hero p.lead { font-size: clamp(17px, 2vw, 20px); max-width: 580px; opacity: 0.94; margin-bottom: 34px; line-height: 1.65; }
+    #hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* ── GOAL TRACKER ────────────────────────────────────── */
+    #goal { position: relative; z-index: 5; margin-top: -56px; }
+    .goal-card { background: #fff; border-radius: 20px; box-shadow: 0 12px 48px rgba(0,0,0,0.14); padding: 28px 32px; display: grid; grid-template-columns: 1fr auto; gap: 18px 32px; align-items: center; }
+    .goal-card h2 { font-size: 22px; font-weight: 900; }
+    .goal-card .figures { font-family: 'Nunito', sans-serif; font-size: 15px; color: var(--gray); }
+    .goal-card .figures strong { font-size: 30px; font-weight: 900; color: var(--green-d); margin-right: 4px; }
+    .goal-track { grid-column: 1 / -1; height: 18px; background: #EEF2F6; border-radius: 999px; overflow: hidden; }
+    .goal-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--green) 0%, var(--green-d) 100%); border-radius: 999px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+    .goal-meta { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--gray); }
+    .goal-meta b { color: var(--black); }
+
+    /* ── STORY ───────────────────────────────────────────── */
+    #story .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+    #story .photo { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4/3.2; }
+    #story .photo img { width: 100%; height: 100%; object-fit: cover; }
+    #story p { font-size: 17px; color: #374151; line-height: 1.8; margin-bottom: 16px; }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+    .pillar { background: var(--cream); border-radius: var(--radius); padding: 28px; }
+    .pillar .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 16px; color: #fff; }
+    .pillar .ic svg { width: 24px; height: 24px; }
+    .pillar h3 { font-size: 19px; font-weight: 900; margin-bottom: 8px; }
+    .pillar p { font-size: 15px; color: #4B5563; line-height: 1.7; }
+
+    /* ── WHY / IMPACT ────────────────────────────────────── */
+    #why { background: var(--cream); }
+    #why .head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    #why .head .section-sub { margin: 0 auto; }
+    .impact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .impact-card { background: #fff; border-radius: var(--radius); padding: 26px 22px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-top: 5px solid var(--c, var(--blue)); }
+    .impact-card .amt { font-family: 'Nunito', sans-serif; font-size: 34px; font-weight: 900; color: var(--c, var(--blue)); line-height: 1; margin-bottom: 10px; }
+    .impact-card p { font-size: 15px; color: #4B5563; line-height: 1.6; }
+    #why .note { text-align: center; margin-top: 28px; color: var(--gray); font-size: 15px; }
+
+    /* ── WAYS TO GIVE ────────────────────────────────────── */
+    #ways .head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    #ways .head .section-sub { margin: 0 auto; }
+    .ways { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
+    .way { border: 1px solid var(--line); border-radius: 22px; padding: 34px; background: #fff; }
+    .way h3 { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 900; margin-bottom: 10px; }
+    .way h3 .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; flex: none; }
+    .way h3 .ic svg { width: 24px; height: 24px; }
+    .way > p { color: #4B5563; margin-bottom: 22px; }
+    .venmo-body { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
+    .venmo-handle { font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 900; color: var(--venmo); margin-bottom: 6px; }
+    .venmo-steps { list-style: none; counter-reset: s; margin: 16px 0 24px; display: grid; gap: 10px; }
+    .venmo-steps li { counter-increment: s; position: relative; padding-left: 36px; font-size: 15px; color: #374151; }
+    .venmo-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: #E6F3FF; color: var(--venmo); font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 13px; display: grid; place-items: center; }
+    .qr { width: 168px; padding: 14px; border-radius: 18px; background: #fff; border: 2px solid #E6F3FF; color: #0A2540; text-align: center; }
+    .qr svg { width: 100%; height: auto; display: block; }
+    .qr small { display: block; margin-top: 8px; font-size: 12px; color: var(--gray); font-weight: 600; }
+    .check-addr { background: var(--cream); border-radius: 14px; padding: 18px 20px; font-size: 16px; line-height: 1.7; margin-bottom: 16px; }
+    .check-addr .lbl { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); display: block; margin-bottom: 4px; }
+    .fine { font-size: 14px; color: var(--gray); line-height: 1.65; }
+    .fine + .fine { margin-top: 10px; }
+
+    /* ── QUOTE ───────────────────────────────────────────── */
+    #quote { background: var(--blue); color: #fff; position: relative; overflow: hidden; }
+    #quote .grid { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: center; }
+    #quote .photo { border-radius: 24px; overflow: hidden; aspect-ratio: 1/1; box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+    #quote .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+    #quote .mark { width: 48px; height: 48px; color: var(--yellow); margin-bottom: 12px; }
+    #quote blockquote { font-family: 'Nunito', sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; line-height: 1.4; margin-bottom: 20px; }
+    #quote cite { font-style: normal; font-size: 16px; opacity: 0.85; }
+    #quote cite b { display: block; font-family: 'Nunito', sans-serif; font-size: 18px; opacity: 1; }
+
+    /* ── CLOSING / CONTACT ───────────────────────────────── */
+    #close { text-align: center; }
+    #close .section-sub { margin: 0 auto 32px; }
+    #close .ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 40px; }
+    #close .btn-blue-o { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+    .contact-card { display: inline-flex; align-items: center; gap: 16px; text-align: left; background: var(--cream); border-radius: 18px; padding: 18px 24px; }
+    .contact-card .ic { width: 48px; height: 48px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; flex: none; }
+    .contact-card .ic svg { width: 24px; height: 24px; }
+    .contact-card a { color: var(--blue); font-weight: 600; }
+    .verse { margin-top: 48px; font-family: 'Nunito', sans-serif; font-style: italic; color: var(--gray); font-size: 17px; }
+
+    /* ── FOOTER (matches main site) ──────────────────────── */
+    #footer { background: var(--black); color: rgba(255,255,255,0.8); padding: 56px 0 32px; }
+    #footer .top { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-bottom: 36px; }
+    #footer .brand img { height: 48px; margin-bottom: 16px; }
+    #footer .brand p { font-size: 14px; line-height: 1.7; opacity: 0.7; max-width: 340px; }
+    #footer .links { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+    #footer .links a { font-size: 14px; opacity: 0.75; }
+    #footer .links a:hover { opacity: 1; color: var(--yellow); }
+    #footer .bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    #footer .bottom p { font-size: 13px; opacity: 0.5; }
+
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .fade-up { opacity: 1; transform: none; transition: none; } .goal-fill { transition: none; } }
+
+    @media (max-width: 1060px) {
+      #nav-links { display: none; }
+      #nav-cta { display: none; }
+      #hamburger { display: flex; }
+    }
+    @media (max-width: 900px) {
+      #story .grid, #quote .grid, .ways { grid-template-columns: 1fr; gap: 36px; }
+      #quote .photo { max-width: 300px; }
+      .pillars { grid-template-columns: 1fr; }
+      .impact { grid-template-columns: repeat(2, 1fr); }
+      .section { padding: 64px 0; }
+    }
+    @media (max-width: 640px) {
+      #preview-bar .msg .long, #preview-bar .msg .sample-tag { display: none; }
+      #preview-bar { font-size: 12.5px; }
+      #preview-bar button, #preview-bar a { padding: 5px 9px; font-size: 11.5px; }
+      .goal-card { grid-template-columns: 1fr; padding: 22px; }
+      .venmo-body { grid-template-columns: 1fr; }
+      .qr { margin: 0 auto; }
+      .impact { grid-template-columns: 1fr; }
+      .way { padding: 24px; }
+      #hero { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Preview bar: visible only while the page is a concept behind the gate. Remove at launch. -->
+<div id="preview-bar" role="note">
+  <div class="container">
+    <span class="msg"><strong>Concept preview.</strong> <span class="long">Items marked </span><span class="sample-tag">Sample</span><span class="long"> need real details from the board.</span></span>
+    <span class="actions">
+      <button type="button" id="toggle-samples" aria-pressed="false">Hide markers</button>
+      <a href="give-flier">See the flier</a>
+    </span>
+  </div>
+</div>
+
+<nav id="nav">
+  <div class="container">
+    <a id="nav-logo" href="/">
+      <img src="images/open-arms-logo-white-no-tag.png" alt="Open Arms Child Development Center" />
+    </a>
+    <div id="nav-links">
+      <a href="/#programs">Programs</a>
+      <a href="/#tuition">Tuition</a>
+      <a href="/#calendar">Calendar</a>
+      <a href="/#staff">Staff</a>
+      <a href="/waitlist">Waitlist</a>
+      <a href="/#employment">Employment</a>
+      <a href="/#contact">Contact</a>
+      <a href="/give" class="active" aria-current="page">Support&nbsp;Us</a>
+    </div>
+    <a id="nav-cta" href="/#enrollment">Secure Your Spot</a>
+    <button id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div id="mobile-menu">
+  <a href="/#programs">Programs</a>
+  <a href="/#tuition">Tuition</a>
+  <a href="/#calendar">Calendar</a>
+  <a href="/#staff">Our Staff</a>
+  <a href="/waitlist">Waitlist</a>
+  <a href="/#employment">Employment</a>
+  <a href="/#contact">Contact</a>
+  <a href="/give" style="color:var(--yellow)">Support&nbsp;Us</a>
+</div>
+
+<!-- ── HERO ── -->
+<header id="hero">
+  <img class="bg" src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_1920/v1795548043/openarms/give-classroom.jpg"
+       srcset="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_800/v1795548043/openarms/give-classroom.jpg 800w,
+               https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_1400/v1795548043/openarms/give-classroom.jpg 1400w,
+               https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_1920/v1795548043/openarms/give-classroom.jpg 1920w"
+       sizes="100vw" alt="" />
+  <div class="overlay"></div>
+  <div class="container">
+    <span class="eyebrow sample">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span data-config="campaignName">Keep Our Arms Open</span> &middot; Holiday&nbsp;2026
+    </span>
+    <h1>Give the next child the same <em>good&nbsp;start</em> yours&nbsp;had.</h1>
+    <p class="lead">For more than 25&nbsp;years, Open Arms has helped Fairbanks children grow in body, mind and spirit. This holiday season, we&rsquo;re asking the families who know us best to help keep our doors open for the families still to&nbsp;come.</p>
+    <div class="ctas">
+      <a class="btn btn-venmo" href="#venmo" data-venmo-link>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        Give with Venmo
+      </a>
+      <a class="btn btn-outline" href="#check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Mail a check
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ── GOAL TRACKER ── -->
+<section id="goal" aria-label="Campaign progress">
+  <div class="container">
+    <div class="goal-card sample fade-up">
+      <div>
+        <h2><span data-config="campaignName">Keep Our Arms Open</span> <span class="sample-tag">Sample</span></h2>
+        <div class="figures"><strong data-goal="raised">$0</strong> raised of <span data-goal="goal">$0</span> goal</div>
+      </div>
+      <a class="btn btn-red" href="#ways">Add your&nbsp;gift</a>
+      <div class="goal-track" role="progressbar" aria-label="Amount raised toward goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="goal-fill"></div></div>
+      <div class="goal-meta">
+        <span><b data-goal="pct">0%</b> of our goal</span>
+        <span><b data-goal="donors">0</b> families have given</span>
+        <span>Campaign ends <b data-config="endDate">Dec&nbsp;31</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STORY ── -->
+<section id="story" class="section">
+  <div class="container">
+    <div class="grid">
+      <div class="fade-up">
+        <div class="section-label">Why we&rsquo;re asking</div>
+        <h2 class="section-title">A place where it all&nbsp;began</h2>
+        <p>Many of you remember the first morning you dropped your little one off at Open Arms. Maybe it was a baby carrier, maybe a brave preschooler with a backpack bigger than they were. Either way, you trusted us with your&nbsp;child.</p>
+        <p>That trust is still the heart of everything we do. Every day our teachers pray with children, share Bible stories, and show them the love of Jesus while they learn, play and&nbsp;grow.</p>
+        <p class="sample">Running a NAEYC-accredited center takes steady support. Monthly costs like staffing, heating through a Fairbanks winter, and classroom supplies don&rsquo;t pause, so the Open Arms Board is building a reserve fund to keep the center strong month after month. <span class="sample-tag">Sample</span></p>
+      </div>
+      <div class="photo fade-up">
+        <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_1100/v1795548040/openarms/give-welcome.jpg"
+             srcset="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_700/v1795548040/openarms/give-welcome.jpg 700w,
+                     https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_1100/v1795548040/openarms/give-welcome.jpg 1100w"
+             sizes="(max-width: 900px) 100vw, 540px"
+             alt="A parent and child arrive at Open Arms and are welcomed at the door" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar fade-up">
+        <div class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></div>
+        <h3>A good start</h3>
+        <p>Early learning that prepares children for kindergarten and beyond, in classrooms built for curious little&nbsp;minds.</p>
+      </div>
+      <div class="pillar fade-up">
+        <div class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v6"/><path d="M9 9h6"/></svg></div>
+        <h3>A faith foundation</h3>
+        <p>Daily prayer, Bible stories and weekly visits from Zion Lutheran help faith take root from the very first&nbsp;years.</p>
+      </div>
+      <div class="pillar fade-up">
+        <div class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+        <h3>The love of Jesus</h3>
+        <p>Teachers who know every child by name and welcome every family with open arms, just as Christ welcomes&nbsp;us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHAT A GIFT DOES ── -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="head fade-up">
+      <div class="section-label">What your gift does</div>
+      <h2 class="section-title">Every gift, every size, makes a&nbsp;difference</h2>
+      <p class="section-sub">Your gift goes into the Open Arms reserve fund, which helps cover everyday costs so the center can focus on&nbsp;children.</p>
+    </div>
+    <div class="impact sample">
+      <div class="impact-card fade-up" style="--c:var(--green-d)"><div class="amt">$25</div><p>Stocks a classroom with art supplies and picture books for a&nbsp;month.</p></div>
+      <div class="impact-card fade-up" style="--c:var(--blue)"><div class="amt">$50</div><p>Provides breakfast and snacks for a classroom for a&nbsp;week.</p></div>
+      <div class="impact-card fade-up" style="--c:var(--red)"><div class="amt">$100</div><p>Helps keep the lights on and the classrooms warm through a cold Fairbanks&nbsp;week.</p></div>
+      <div class="impact-card fade-up" style="--c:#B8860B"><div class="amt">$250</div><p>Supports a teacher&rsquo;s training and continuing education toward NAEYC&nbsp;standards.</p></div>
+    </div>
+    <p class="note"><span class="sample-tag">Sample</span> Example amounts. The board can confirm what each level actually&nbsp;covers.</p>
+  </div>
+</section>
+
+<!-- ── WAYS TO GIVE ── -->
+<section id="ways" class="section">
+  <div class="container">
+    <div class="head fade-up">
+      <div class="section-label">Ways to give</div>
+      <h2 class="section-title">Two easy ways to give</h2>
+      <p class="section-sub">Give in a minute from your phone, or mail a check the traditional way. Every gift is received with&nbsp;gratitude.</p>
+    </div>
+
+    <div class="ways">
+      <!-- Venmo -->
+      <div class="way fade-up" id="venmo">
+        <h3><span class="ic" style="background:var(--venmo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>Give with Venmo</h3>
+        <p>The fastest way to give. Tap the button on your phone, or scan the code with your phone&rsquo;s&nbsp;camera.</p>
+        <div class="venmo-body">
+          <div>
+            <div class="venmo-handle sample"><span data-config="venmoHandleDisplay">@OpenArms-Fairbanks</span> <span class="sample-tag">Sample</span></div>
+            <ol class="venmo-steps">
+              <li>Open Venmo and find <span data-config="venmoHandleDisplay">@OpenArms-Fairbanks</span>.</li>
+              <li>Enter any amount you&rsquo;d like to&nbsp;give.</li>
+              <li>Add &ldquo;<span data-config="campaignName">Keep Our Arms Open</span>&rdquo; in the note so we can thank&nbsp;you.</li>
+            </ol>
+            <a class="btn btn-venmo" href="#" data-venmo-link target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              Open Venmo
+            </a>
+          </div>
+          <div class="qr sample" aria-label="QR code that opens Open Arms in Venmo">
+            <!-- QR encodes https://venmo.com/u/OpenArms-Fairbanks (SAMPLE). Regenerate when the real handle is confirmed. -->
+            <svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="currentColor" d="M0 0.5h7m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h4m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h4m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h2m4 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m6 0h1m1 0h1m-20 1h1m1 0h2m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h2m-29 1h3m2 0h1m1 0h2m3 0h1m3 0h1m1 0h1m1 0h5m3 0h1m-26 1h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m3 0h2m3 0h2m-28 1h1m2 0h3m1 0h3m2 0h2m1 0h2m1 0h1m1 0h2m1 0h2m3 0h1m-29 1h1m2 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h1m1 0h1m3 0h2m-27 1h2m1 0h2m2 0h2m1 0h1m2 0h8m1 0h1m3 0h3m-29 1h1m1 0h3m1 0h2m1 0h2m3 0h1m1 0h2m1 0h3m2 0h1m1 0h3m-28 1h3m4 0h1m2 0h1m1 0h1m4 0h1m1 0h4m3 0h1m-27 1h2m2 0h2m1 0h1m3 0h1m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-27 1h2m2 0h1m2 0h3m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m2 0h1m2 0h1m1 0h1m1 0h1m4 0h2m3 0h2m1 0h2m1 0h1m-24 1h2m2 0h1m1 0h3m5 0h3m1 0h2m3 0h1m-26 1h4m1 0h2m2 0h2m1 0h1m1 0h4m1 0h7m-19 1h1m2 0h1m1 0h2m1 0h1m3 0h1m3 0h5m-29 1h7m1 0h2m3 0h1m2 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h2m1 0h1m4 0h1m1 0h3m3 0h2m-26 1h1m1 0h3m1 0h1m2 0h1m4 0h2m1 0h2m1 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m2 0h3m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m-28 1h7m1 0h1m1 0h5m2 0h6m2 0h1m1 0h1"/></svg>
+
+            <small>Scan to give</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Check -->
+      <div class="way fade-up" id="check">
+        <h3><span class="ic" style="background:var(--green-d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>Mail a check</h3>
+        <p>Prefer to give by check? Please mail it&nbsp;to:</p>
+        <div class="check-addr sample">
+          <span class="lbl">Make checks payable to <span class="sample-tag">Sample</span></span>
+          <b>Zion Lutheran Church</b><br>Memo: Open Arms Reserve Fund
+        </div>
+        <div class="check-addr sample">
+          <span class="lbl">Mail to <span class="sample-tag">Sample</span></span>
+          Open Arms Child Development Center<br>2980 Davis&nbsp;Road<br>Fairbanks, AK&nbsp;99709
+        </div>
+        <p class="fine sample"><span class="sample-tag">Sample</span> Open Arms is a ministry of Zion Lutheran Church. Please check with your tax advisor about whether your gift is tax-deductible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ALUMNI QUOTE ── -->
+<section id="quote" class="section">
+  <div class="container">
+    <div class="grid">
+      <div class="photo fade-up">
+        <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_fill,g_auto,w_700,h_700/v1795548045/openarms/give-lunch.jpg"
+             alt="Children sharing a meal together at Open Arms" loading="lazy" />
+      </div>
+      <div class="fade-up sample">
+        <svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.4 4.5 10.2 4.5 13.6V18h6v-6H7.6c.2-1.9 1.4-3.4 3.2-4.3L9.6 6Zm9 0c-3.1 1.4-5.1 4.2-5.1 7.6V18h6v-6h-2.9c.2-1.9 1.4-3.4 3.2-4.3L18.6 6Z"/></svg>
+        <blockquote>Our son started at Open Arms when he was eight weeks old. He&rsquo;s in fourth grade now, and he still sings the prayers he learned there before dinner. We give because Open Arms gave our family so&nbsp;much.</blockquote>
+        <cite><b>The Johnson Family</b>Open Arms families, 2014&nbsp;&ndash;&nbsp;2019 &nbsp;<span class="sample-tag">Sample</span></cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLOSING ── -->
+<section id="close" class="section">
+  <div class="container">
+    <div class="section-label">Thank you</div>
+    <h2 class="section-title">Help us welcome the next child with open&nbsp;arms</h2>
+    <p class="section-sub">Whether your children were with us last year or twenty years ago, you&rsquo;re part of the Open Arms family. Thank you for helping us carry that welcome&nbsp;forward.</p>
+    <div class="ctas">
+      <a class="btn btn-venmo" href="#venmo" data-venmo-link>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        Give with Venmo
+      </a>
+      <a class="btn btn-blue-o" href="#check">Mail a check</a>
+    </div>
+    <div class="contact-card sample">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+      <span>Questions about giving? Contact <b>Board Member Name</b> <span class="sample-tag">Sample</span><br><a href="mailto:info@openarmsfairbanks.org">info@openarmsfairbanks.org</a> &middot; <a href="tel:+19074567660">(907)&nbsp;456-7660</a></span>
+    </div>
+    <p class="verse">&ldquo;Train a child in the way he should go, and when he is old he will not turn from&nbsp;it.&rdquo; Proverbs&nbsp;22:6</p>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <img src="images/open-arms-logo-white-no-tag.png" alt="Open Arms Child Development Center" />
+        <p>A Child Development Ministry of Zion Lutheran Church. Developing body, mind and spirit in children since&nbsp;2000.</p>
+      </div>
+      <div class="links">
+        <a href="/">Home</a>
+        <a href="/#programs">Programs</a>
+        <a href="/#tuition">Tuition</a>
+        <a href="/#contact">Contact</a>
+        <a href="/give">Support&nbsp;Us</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <p>&copy; 2026 Open Arms Child Development Center. A Ministry of Zion Lutheran&nbsp;Church.</p>
+      <p>2980 Davis&nbsp;Road &middot; Fairbanks, AK&nbsp;99709</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── CAMPAIGN SETTINGS ─────────────────────────────────────
+     Update these numbers to move the goal tracker.
+     Everything below is SAMPLE content until the board confirms it. */
+  const CAMPAIGN = {
+    campaignName: 'Keep Our Arms Open',
+    venmoHandle:  'OpenArms-Fairbanks',      // without the @
+    goal:         10000,
+    raised:       6200,
+    donors:       48,
+    endDate:      'Dec 31'
+  };
+
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const bindLast = t => t.replace(/ (?=\S+$)/, '\u00a0');   // no widows: keep the last two words together
+  document.querySelectorAll('[data-config="campaignName"]').forEach(el => el.textContent = bindLast(CAMPAIGN.campaignName));
+  document.querySelectorAll('[data-config="venmoHandleDisplay"]').forEach(el => el.textContent = '@' + CAMPAIGN.venmoHandle);
+  document.querySelectorAll('[data-config="endDate"]').forEach(el => el.textContent = CAMPAIGN.endDate);
+
+  // Venmo links: on a phone the hero/closing buttons open Venmo directly; on desktop they scroll to the QR code.
+  const venmoUrl = 'https://venmo.com/u/' + encodeURIComponent(CAMPAIGN.venmoHandle);
+  const isPhone = /iPhone|iPad|Android/i.test(navigator.userAgent);
+  document.querySelectorAll('[data-venmo-link]').forEach(a => {
+    if (a.getAttribute('href') === '#' || isPhone) { a.href = venmoUrl; a.target = '_blank'; a.rel = 'noopener'; }
+  });
+
+  // Goal tracker
+  const pct = Math.min(100, Math.round(CAMPAIGN.raised / CAMPAIGN.goal * 100));
+  document.querySelector('[data-goal="goal"]').textContent = money(CAMPAIGN.goal);
+  document.querySelector('[data-goal="pct"]').textContent = pct + '%';
+  document.querySelector('[data-goal="donors"]').textContent = CAMPAIGN.donors;
+  document.querySelector('.goal-track').setAttribute('aria-valuenow', pct);
+  const raisedEl = document.querySelector('[data-goal="raised"]');
+  const fill = document.querySelector('.goal-fill');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function runGoal() {
+    fill.style.width = pct + '%';
+    if (reduce) { raisedEl.textContent = money(CAMPAIGN.raised); return; }
+    const t0 = performance.now(), dur = 1400;
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      raisedEl.textContent = money(CAMPAIGN.raised * e);
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('visible');
+    if (en.target.classList.contains('goal-card')) runGoal();
+    io.unobserve(en.target);
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  // Mobile menu
+  const ham = document.getElementById('hamburger'), mm = document.getElementById('mobile-menu');
+  ham.addEventListener('click', () => { const o = mm.classList.toggle('open'); ham.setAttribute('aria-expanded', o); });
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+
+  // Sample-marker toggle (preview bar)
+  const tog = document.getElementById('toggle-samples');
+  tog.addEventListener('click', () => {
+    const hidden = document.body.classList.toggle('hide-samples');
+    tog.textContent = hidden ? 'Show markers' : 'Hide markers';
+    tog.setAttribute('aria-pressed', hidden);
+  });
+</script>
+</body>
+</html>
