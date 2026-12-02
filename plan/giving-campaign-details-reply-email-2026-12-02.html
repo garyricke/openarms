@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Re: OA Giving Campaign Info</title></head>
+<body style="margin:0; padding:24px; background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a2535; line-height:1.6;">
+  <div class="copy-control" style="max-width:600px; margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+    <button id="copy-btn" onclick="copyEmail()" style="display:inline-flex; align-items:center; gap:8px; background:#2A71B0; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy email
+    </button>
+    <span id="copy-status" style="font-size:13px; color:#4a5568;">Click, then paste into your email (formatting included).</span>
+  </div>
+  <div id="email-body" style="max-width:600px; margin:0; background:#ffffff;">
+    <p style="margin:0 0 16px;">Hi Heather,</p>
+    <p style="margin:0 0 16px;">Thank you, that&rsquo;s a great start! I&rsquo;m glad the board likes the name. I&rsquo;ve already added your answers to the giving page and the&nbsp;flier:</p>
+    <ul style="margin:0 0 16px; padding-left:22px;">
+      <li style="margin:0 0 6px;"><b>Keep Our Arms Open</b> is now the official campaign name, so its SAMPLE tags are&nbsp;gone.</li>
+      <li style="margin:0 0 6px;">Checks are now made out to <b>Open Arms Child Development Center</b>, on both the page and the&nbsp;flier.</li>
+      <li style="margin:0 0 6px;">Donors with questions are directed to <b>Tina Ingram</b> and <b>Tami Murphy</b>, with their emails and the Open Arms main line, (907)&nbsp;455-9466.</li>
+    </ul>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr>
+      <td bgcolor="#2A71B0" style="background-color:#2A71B0; border-radius:8px; padding:12px 22px;">
+        <a href="https://openarmsfairbanks.org/give" style="color:#ffffff; text-decoration:none; font-weight:600; font-size:15px;"><font color="#ffffff">See the updated giving page &rarr;</font></a>
+      </td></tr></table>
+    <p style="margin:0 0 10px;">The password is the same one as before. After your meeting, these are the last few things I&rsquo;ll&nbsp;need:</p>
+    <ol style="margin:0 0 16px; padding-left:22px;">
+      <li style="margin:0 0 6px;"><b>The Venmo handle</b>, once the account is set up. I&rsquo;ll make a new QR code for&nbsp;it.</li>
+      <li style="margin:0 0 6px;"><b>The mailing address for checks.</b> Right now it shows 2980 Davis Road. Is that&nbsp;right?</li>
+      <li style="margin:0 0 6px;"><b>Tax-deductibility.</b> Can donors deduct their gifts? If so, I&rsquo;ll replace the current &ldquo;check with your tax advisor&rdquo; line with your&nbsp;wording.</li>
+      <li style="margin:0 0 6px;"><b>The goal, end date and gift amounts</b>, after you discuss them tomorrow&nbsp;night.</li>
+      <li style="margin:0 0 6px;"><b>Words from alumni families</b>, whenever they&rsquo;re&nbsp;ready.</li>
+      <li style="margin:0 0 6px;"><b>Any real photos</b> you&rsquo;d like to use. The current images are&nbsp;placeholders.</li>
+    </ol>
+    <p style="margin:0 0 16px;">As soon as I have these, I&rsquo;ll remove the last SAMPLE tags, add &ldquo;Support Us&rdquo; to the site menu, make the page public, and send you the final print-ready flier and the Facebook&nbsp;image.</p>
+    <p style="margin:0 0 16px;">I hope the meeting goes&nbsp;well!</p>
+    <p style="margin:0 0 4px;">Blessings,</p>
+    <p style="margin:0;"><b>Gary Ricke</b><br><font color="#4a5568">Orbis Design</font></p>
+  </div>
+  <script>
+    function setStatus(m,ok){var s=document.getElementById('copy-status');s.textContent=m;s.style.color=ok?'#1a7f37':'#b42318';}
+    function selectFallback(el){try{var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();setStatus(ok?'✓ Copied — paste into your email':'Press ⌘C to copy the selected email',ok);}catch(e){setStatus('Select the email and press ⌘C',false);}}
+    function copyEmail(){var el=document.getElementById('email-body');if(navigator.clipboard&&window.ClipboardItem){var d=[new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})];navigator.clipboard.write(d).then(function(){setStatus('✓ Copied — paste into your email (formatting included)',true);},function(){selectFallback(el);});}else{selectFallback(el);}}
+  </script>
+</body></html>
