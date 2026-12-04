@@ -106,6 +106,7 @@
     .goal-card .figures strong { font-size: 30px; font-weight: 900; color: var(--green-d); margin-right: 4px; }
     .goal-track { grid-column: 1 / -1; height: 18px; background: #EEF2F6; border-radius: 999px; overflow: hidden; }
     .goal-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--green) 0%, var(--green-d) 100%); border-radius: 999px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+    .goal-card [hidden] { display: none !important; }
     .goal-meta { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--gray); }
     .goal-meta b { color: var(--black); }
 
@@ -122,14 +123,6 @@
     .pillar p { font-size: 15px; color: #4B5563; line-height: 1.7; }
 
     /* ── WHY / IMPACT ────────────────────────────────────── */
-    #why { background: var(--cream); }
-    #why .head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
-    #why .head .section-sub { margin: 0 auto; }
-    .impact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .impact-card { background: #fff; border-radius: var(--radius); padding: 26px 22px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-top: 5px solid var(--c, var(--blue)); }
-    .impact-card .amt { font-family: 'Nunito', sans-serif; font-size: 34px; font-weight: 900; color: var(--c, var(--blue)); line-height: 1; margin-bottom: 10px; }
-    .impact-card p { font-size: 15px; color: #4B5563; line-height: 1.6; }
-    #why .note { text-align: center; margin-top: 28px; color: var(--gray); font-size: 15px; }
 
     /* ── WAYS TO GIVE ────────────────────────────────────── */
     #ways .head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
@@ -161,6 +154,12 @@
     #quote .mark { width: 48px; height: 48px; color: var(--yellow); margin-bottom: 12px; }
     #quote blockquote { font-family: 'Nunito', sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; line-height: 1.4; margin-bottom: 20px; }
     #quote cite { font-style: normal; font-size: 16px; opacity: 0.85; }
+    #quote .story { margin-top: 22px; }
+    #quote .story summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; color: var(--yellow); }
+    #quote .story summary::-webkit-details-marker { display: none; }
+    #quote .story summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
+    #quote .story[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
+    #quote .story p { font-size: 16px; line-height: 1.75; opacity: 0.95; margin-top: 14px; }
     #quote cite b { display: block; font-family: 'Nunito', sans-serif; font-size: 18px; opacity: 1; }
 
     /* ── CLOSING / CONTACT ───────────────────────────────── */
@@ -198,7 +197,6 @@
       #story .grid, #quote .grid, .ways { grid-template-columns: 1fr; gap: 36px; }
       #quote .photo { max-width: 300px; }
       .pillars { grid-template-columns: 1fr; }
-      .impact { grid-template-columns: repeat(2, 1fr); }
       .section { padding: 64px 0; }
     }
     @media (max-width: 640px) {
@@ -208,7 +206,6 @@
       .goal-card { grid-template-columns: 1fr; padding: 22px; }
       .venmo-body { grid-template-columns: 1fr; }
       .qr { margin: 0 auto; }
-      .impact { grid-template-columns: 1fr; }
       .way { padding: 24px; }
       #hero { min-height: 0; }
     }
@@ -219,9 +216,8 @@
 <!-- Preview bar: visible only while the page is a concept behind the gate. Remove at launch. -->
 <div id="preview-bar" role="note">
   <div class="container">
-    <span class="msg"><strong>Concept preview.</strong> <span class="long">Items marked </span><span class="sample-tag">Sample</span><span class="long"> need real details from the board.</span></span>
+    <span class="msg"><strong>Preview.</strong> <span class="long">All details are confirmed. The photos are placeholders until the board sends real&nbsp;ones.</span></span>
     <span class="actions">
-      <button type="button" id="toggle-samples" aria-pressed="false">Hide markers</button>
       <a href="give-flier">See the flier</a>
     </span>
   </div>
@@ -270,7 +266,7 @@
   <div class="container">
     <span class="eyebrow">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-      <span data-config="campaignName">Keep Our Arms Open</span> &middot; Holiday&nbsp;2026
+      <span><span data-config="campaignName">Keep Our Arms Open</span> &middot; <span style="white-space:nowrap">Now through April&nbsp;30</span></span>
     </span>
     <h1>Give the next child the same <em>good&nbsp;start</em> yours&nbsp;had.</h1>
     <p class="lead">For more than 25&nbsp;years, Open Arms has helped Fairbanks children grow in body, mind and spirit. This holiday season, we&rsquo;re asking the families who know us best to help keep our doors open for the families still to&nbsp;come.</p>
@@ -290,17 +286,18 @@
 <!-- ── GOAL TRACKER ── -->
 <section id="goal" aria-label="Campaign progress">
   <div class="container">
-    <div class="goal-card sample fade-up">
+    <div class="goal-card fade-up">
       <div>
         <h2><span data-config="campaignName">Keep Our Arms Open</span></h2>
-        <div class="figures"><strong data-goal="raised">$0</strong> raised of <span data-goal="goal">$0</span> goal <span class="sample-tag">Sample</span></div>
+        <div class="figures" data-goal="progress"><strong data-goal="raised">$0</strong> raised of <span data-goal="goal">$200,000</span>&nbsp;goal</div>
+        <div class="figures" data-goal="launch" hidden>Our goal: <strong>$200,000</strong> by April&nbsp;30</div>
       </div>
       <a class="btn btn-red" href="#ways">Add your&nbsp;gift</a>
       <div class="goal-track" role="progressbar" aria-label="Amount raised toward goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="goal-fill"></div></div>
       <div class="goal-meta">
         <span><b data-goal="pct">0%</b> of our goal</span>
-        <span><b data-goal="donors">0</b> families have given</span>
-        <span>Campaign ends <b data-config="endDate">Dec&nbsp;31</b></span>
+        <span data-goal="donors-wrap"><b data-goal="donors">0</b> families have&nbsp;given</span>
+        <span>Campaign ends <b data-config="endDate">April&nbsp;30</b></span>
       </div>
     </div>
   </div>
@@ -315,7 +312,7 @@
         <h2 class="section-title">A place where it all&nbsp;began</h2>
         <p>Many of you remember the first morning you dropped your little one off at Open Arms. Maybe it was a baby carrier, maybe a brave preschooler with a backpack bigger than they were. Either way, you trusted us with your&nbsp;child.</p>
         <p>That trust is still the heart of everything we do. Every day our teachers pray with children, share Bible stories, and show them the love of Jesus while they learn, play and&nbsp;grow.</p>
-        <p class="sample">Running a NAEYC-accredited center takes steady support. Monthly costs like staffing, heating through a Fairbanks winter, and classroom supplies don&rsquo;t pause, so the Open Arms Board is building a reserve fund to keep the center strong month after month. <span class="sample-tag">Sample</span></p>
+        <p>Running a NAEYC-accredited center takes steady support. Costs like staffing, heating through a Fairbanks winter, and classroom supplies don&rsquo;t pause. That&rsquo;s why the Open Arms Board and directors have set a goal of raising <b>$200,000 by April&nbsp;30</b> to build a reserve that keeps our arms open month after&nbsp;month.</p>
       </div>
       <div class="photo fade-up">
         <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_1100/v1795548040/openarms/give-welcome.jpg"
@@ -346,31 +343,13 @@
   </div>
 </section>
 
-<!-- ── WHAT A GIFT DOES ── -->
-<section id="why" class="section">
-  <div class="container">
-    <div class="head fade-up">
-      <div class="section-label">What your gift does</div>
-      <h2 class="section-title">Every gift, every size, makes a&nbsp;difference</h2>
-      <p class="section-sub">Your gift goes into the Open Arms reserve fund, which helps cover everyday costs so the center can focus on&nbsp;children.</p>
-    </div>
-    <div class="impact sample">
-      <div class="impact-card fade-up" style="--c:var(--green-d)"><div class="amt">$25</div><p>Stocks a classroom with art supplies and picture books for a&nbsp;month.</p></div>
-      <div class="impact-card fade-up" style="--c:var(--blue)"><div class="amt">$50</div><p>Provides breakfast and snacks for a classroom for a&nbsp;week.</p></div>
-      <div class="impact-card fade-up" style="--c:var(--red)"><div class="amt">$100</div><p>Helps keep the lights on and the classrooms warm through a cold Fairbanks&nbsp;week.</p></div>
-      <div class="impact-card fade-up" style="--c:#B8860B"><div class="amt">$250</div><p>Supports a teacher&rsquo;s training and continuing education toward NAEYC&nbsp;standards.</p></div>
-    </div>
-    <p class="note"><span class="sample-tag">Sample</span> Example amounts. The board can confirm what each level actually&nbsp;covers.</p>
-  </div>
-</section>
-
 <!-- ── WAYS TO GIVE ── -->
 <section id="ways" class="section">
   <div class="container">
     <div class="head fade-up">
       <div class="section-label">Ways to give</div>
       <h2 class="section-title">Two easy ways to give</h2>
-      <p class="section-sub">Give in a minute from your phone, or mail a check the traditional way. Every gift is received with&nbsp;gratitude.</p>
+      <p class="section-sub">Every gift goes into the Open Arms reserve fund, and every gift, of every size, makes a difference. Give in a minute from your phone, or mail a check the traditional&nbsp;way.</p>
     </div>
 
     <div class="ways">
@@ -380,9 +359,9 @@
         <p>The fastest way to give. Tap the button on your phone, or scan the code with your phone&rsquo;s&nbsp;camera.</p>
         <div class="venmo-body">
           <div>
-            <div class="venmo-handle sample"><span data-config="venmoHandleDisplay">@OpenArms-Fairbanks</span> <span class="sample-tag">Sample</span></div>
+            <div class="venmo-handle"><span data-config="venmoHandleDisplay">@Open-Arms2980</span></div>
             <ol class="venmo-steps">
-              <li>Open Venmo and find <span data-config="venmoHandleDisplay">@OpenArms-Fairbanks</span>.</li>
+              <li>Open Venmo and find <span data-config="venmoHandleDisplay">@Open-Arms2980</span>.</li>
               <li>Enter any amount you&rsquo;d like to&nbsp;give.</li>
               <li>Add &ldquo;<span data-config="campaignName">Keep Our Arms Open</span>&rdquo; in the note so we can thank&nbsp;you.</li>
             </ol>
@@ -391,9 +370,9 @@
               Open Venmo
             </a>
           </div>
-          <div class="qr sample" aria-label="QR code that opens Open Arms in Venmo">
-            <!-- QR encodes https://venmo.com/u/OpenArms-Fairbanks (SAMPLE). Regenerate when the real handle is confirmed. -->
-            <svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="currentColor" d="M0 0.5h7m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h4m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h4m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h2m4 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m6 0h1m1 0h1m-20 1h1m1 0h2m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h2m-29 1h3m2 0h1m1 0h2m3 0h1m3 0h1m1 0h1m1 0h5m3 0h1m-26 1h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m3 0h2m3 0h2m-28 1h1m2 0h3m1 0h3m2 0h2m1 0h2m1 0h1m1 0h2m1 0h2m3 0h1m-29 1h1m2 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h1m1 0h1m3 0h2m-27 1h2m1 0h2m2 0h2m1 0h1m2 0h8m1 0h1m3 0h3m-29 1h1m1 0h3m1 0h2m1 0h2m3 0h1m1 0h2m1 0h3m2 0h1m1 0h3m-28 1h3m4 0h1m2 0h1m1 0h1m4 0h1m1 0h4m3 0h1m-27 1h2m2 0h2m1 0h1m3 0h1m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-27 1h2m2 0h1m2 0h3m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m2 0h1m2 0h1m1 0h1m1 0h1m4 0h2m3 0h2m1 0h2m1 0h1m-24 1h2m2 0h1m1 0h3m5 0h3m1 0h2m3 0h1m-26 1h4m1 0h2m2 0h2m1 0h1m1 0h4m1 0h7m-19 1h1m2 0h1m1 0h2m1 0h1m3 0h1m3 0h5m-29 1h7m1 0h2m3 0h1m2 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h2m1 0h1m4 0h1m1 0h3m3 0h2m-26 1h1m1 0h3m1 0h1m2 0h1m4 0h2m1 0h2m1 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m2 0h3m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m-28 1h7m1 0h1m1 0h5m2 0h6m2 0h1m1 0h1"/></svg>
+          <div class="qr" aria-label="QR code that opens Open Arms in Venmo">
+            <!-- QR encodes https://venmo.com/u/Open-Arms2980 (confirmed by Heather 2026-12-03). -->
+            <svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="currentColor" d="M0 0.5h7m1 0h3m1 0h4m2 0h3m1 0h7m-29 1h1m5 0h1m1 0h4m1 0h1m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m3 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m2 0h1m1 0h6m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h4m3 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m1 0h2m2 0h1m1 0h3m4 0h1m2 0h1m1 0h2m-29 1h1m1 0h1m1 0h2m1 0h2m1 0h6m1 0h2m1 0h5m3 0h1m-27 1h2m2 0h1m1 0h3m2 0h1m3 0h2m2 0h2m3 0h2m-27 1h1m3 0h1m2 0h2m6 0h1m1 0h1m1 0h2m1 0h2m3 0h1m-27 1h1m1 0h3m3 0h1m3 0h2m3 0h1m1 0h1m3 0h2m-27 1h1m2 0h1m3 0h2m1 0h1m3 0h1m2 0h1m1 0h2m1 0h1m3 0h3m-29 1h5m1 0h1m5 0h2m2 0h1m2 0h3m2 0h1m1 0h3m-29 1h1m7 0h1m1 0h2m2 0h2m4 0h4m3 0h1m-28 1h3m1 0h1m1 0h4m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-27 1h1m1 0h3m2 0h2m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h3m-28 1h1m4 0h2m3 0h1m1 0h4m1 0h2m1 0h2m1 0h2m1 0h1m-25 1h2m1 0h1m2 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h2m3 0h1m-26 1h2m1 0h3m1 0h2m2 0h4m1 0h2m1 0h7m-19 1h1m2 0h1m5 0h2m1 0h1m3 0h5m-29 1h7m1 0h1m2 0h1m2 0h1m1 0h5m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m3 0h3m1 0h1m1 0h3m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h2m2 0h5m1 0h2m-28 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m1 0h5m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h2m2 0h1m2 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h2m8 0h1m1 0h1m2 0h1m1 0h1m-28 1h7m1 0h3m1 0h1m3 0h1m2 0h4m2 0h1m1 0h1"/></svg>
 
             <small>Scan to give</small>
           </div>
@@ -408,11 +387,11 @@
           <span class="lbl">Make checks payable to</span>
           <b>Open Arms Child Development&nbsp;Center</b><br>Memo: Keep Our Arms&nbsp;Open
         </div>
-        <div class="check-addr sample">
-          <span class="lbl">Mail to <span class="sample-tag">Sample</span></span>
+        <div class="check-addr">
+          <span class="lbl">Mail to</span>
           Open Arms Child Development Center<br>2980 Davis&nbsp;Road<br>Fairbanks, AK&nbsp;99709
         </div>
-        <p class="fine sample"><span class="sample-tag">Sample</span> Open Arms is a ministry of Zion Lutheran Church. Please check with your tax advisor about whether your gift is tax-deductible.</p>
+        <p class="fine">Open Arms Child Development Center is a 501(c)(3) nonprofit organization (EIN&nbsp;92-0169557). Your gift is tax-deductible to the extent allowed by&nbsp;law.</p>
       </div>
     </div>
   </div>
@@ -426,10 +405,17 @@
         <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_fill,g_auto,w_700,h_700/v1795548045/openarms/give-lunch.jpg"
              alt="Children sharing a meal together at Open Arms" loading="lazy" />
       </div>
-      <div class="fade-up sample">
+      <div class="fade-up">
         <svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.4 4.5 10.2 4.5 13.6V18h6v-6H7.6c.2-1.9 1.4-3.4 3.2-4.3L9.6 6Zm9 0c-3.1 1.4-5.1 4.2-5.1 7.6V18h6v-6h-2.9c.2-1.9 1.4-3.4 3.2-4.3L18.6 6Z"/></svg>
-        <blockquote>Our son started at Open Arms when he was eight weeks old. He&rsquo;s in fourth grade now, and he still sings the prayers he learned there before dinner. We give because Open Arms gave our family so&nbsp;much.</blockquote>
-        <cite><b>The Johnson Family</b>Open Arms families, 2014&nbsp;&ndash;&nbsp;2019 &nbsp;<span class="sample-tag">Sample</span></cite>
+        <blockquote>Our son started as a little wobbler and grew up surrounded by the love and care of the Open Arms staff. It truly became our second&nbsp;family.</blockquote>
+        <cite><b>Tracy</b>Open Arms parent, from the wobbler room to middle&nbsp;school</cite>
+        <details class="story">
+          <summary>Read Tracy&rsquo;s full&nbsp;story</summary>
+          <p>It is hard to put into words just how much Open Arms has meant to our family. Our son started as a little wobbler and grew up surrounded by the love and care of the Open Arms staff. From preschool and kindergarten to after-school care and summer programs, Open Arms was a part of our everyday lives until he entered middle school. It truly became our second&nbsp;family.</p>
+          <p>As parents, we were grateful to have a place that not only cared for our son but also reinforced the Christian values we were teaching at home. Respect, responsibility, accountability, kindness, and the importance of family were all part of his upbringing at Open Arms. When our family experienced a tragic loss, the love, compassion, and support we received from the staff meant more to us than they will ever know. There was something special about walking through those doors and knowing our entire family was&nbsp;loved.</p>
+          <p>Now, as we prepare to watch our son graduate from college, I can&rsquo;t help but think back to that little boy who started his journey at Open Arms. We are incredibly proud of the young man he has become, and we will always be grateful to those who helped shape him along the&nbsp;way.</p>
+          <p>To any family considering Open Arms, I cannot recommend it enough. The years go by far too quickly, but the memories, friendships, values, and love remain long after your children have grown. My hope is that future generations of families will have the same opportunity to experience what our family was so fortunate to have. Open Arms will always hold a special place in our&nbsp;hearts.</p>
+        </details>
       </div>
     </div>
   </div>
@@ -481,14 +467,15 @@
 <script>
   /* ── CAMPAIGN SETTINGS ─────────────────────────────────────
      Update these numbers to move the goal tracker.
-     Campaign name confirmed by the board 2026-12-01. Venmo handle, goal, raised, donors and end date are still SAMPLE. */
+     Name confirmed 2026-12-01. Venmo handle, $200,000 goal and April 30 end date confirmed by Heather Koch 2026-12-03.
+     While raised is 0 the card shows "Our goal: $200,000 by April 30"; once raised > 0 it shows the progress bar. */
   const CAMPAIGN = {
     campaignName: 'Keep Our Arms Open',
-    venmoHandle:  'OpenArms-Fairbanks',      // without the @
-    goal:         10000,
-    raised:       6200,
-    donors:       48,
-    endDate:      'Dec 31'
+    venmoHandle:  'Open-Arms2980',           // without the @
+    goal:         200000,
+    raised:       0,
+    donors:       0,                         // 0 hides the "families have given" count
+    endDate:      'April\u00a030'
   };
 
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
@@ -509,6 +496,13 @@
   document.querySelector('[data-goal="goal"]').textContent = money(CAMPAIGN.goal);
   document.querySelector('[data-goal="pct"]').textContent = pct + '%';
   document.querySelector('[data-goal="donors"]').textContent = CAMPAIGN.donors;
+  const launched = CAMPAIGN.raised > 0;
+  document.querySelector('[data-goal="progress"]').hidden = !launched;
+  document.querySelector('[data-goal="launch"]').hidden = launched;
+  document.querySelector('[data-goal="launch"] strong').textContent = money(CAMPAIGN.goal);
+  document.querySelector('.goal-track').hidden = !launched;
+  document.querySelector('.goal-meta').hidden = !launched;   // before launch, the goal line already gives the end date
+  document.querySelector('[data-goal="donors-wrap"]').hidden = !(CAMPAIGN.donors > 0);
   document.querySelector('.goal-track').setAttribute('aria-valuenow', pct);
   const raisedEl = document.querySelector('[data-goal="raised"]');
   const fill = document.querySelector('.goal-fill');
@@ -538,13 +532,6 @@
   ham.addEventListener('click', () => { const o = mm.classList.toggle('open'); ham.setAttribute('aria-expanded', o); });
   mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
 
-  // Sample-marker toggle (preview bar)
-  const tog = document.getElementById('toggle-samples');
-  tog.addEventListener('click', () => {
-    const hidden = document.body.classList.toggle('hide-samples');
-    tog.textContent = hidden ? 'Show markers' : 'Hide markers';
-    tog.setAttribute('aria-pressed', hidden);
-  });
 </script>
 </body>
 </html>
