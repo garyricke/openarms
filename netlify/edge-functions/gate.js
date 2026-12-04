@@ -96,6 +96,8 @@ export const config = {
     "/give.html",
     "/give-flier",
     "/give-flier.html",
+    "/give-admin",
+    "/give-admin.html",
   ],
 };
 

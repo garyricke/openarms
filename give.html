@@ -466,7 +466,8 @@
 
 <script>
   /* ── CAMPAIGN SETTINGS ─────────────────────────────────────
-     Update these numbers to move the goal tracker.
+     raised/donors below are only the fallback: the live totals come from /api/campaign,
+     which staff update at /give-admin (netlify/functions/campaign.mjs).
      Name confirmed 2026-12-01. Venmo handle, $200,000 goal and April 30 end date confirmed by Heather Koch 2026-12-03.
      While raised is 0 the card shows "Our goal: $200,000 by April 30"; once raised > 0 it shows the progress bar. */
   const CAMPAIGN = {
@@ -492,18 +493,22 @@
   });
 
   // Goal tracker
-  const pct = Math.min(100, Math.round(CAMPAIGN.raised / CAMPAIGN.goal * 100));
-  document.querySelector('[data-goal="goal"]').textContent = money(CAMPAIGN.goal);
-  document.querySelector('[data-goal="pct"]').textContent = pct + '%';
-  document.querySelector('[data-goal="donors"]').textContent = CAMPAIGN.donors;
-  const launched = CAMPAIGN.raised > 0;
-  document.querySelector('[data-goal="progress"]').hidden = !launched;
-  document.querySelector('[data-goal="launch"]').hidden = launched;
-  document.querySelector('[data-goal="launch"] strong').textContent = money(CAMPAIGN.goal);
-  document.querySelector('.goal-track').hidden = !launched;
-  document.querySelector('.goal-meta').hidden = !launched;   // before launch, the goal line already gives the end date
-  document.querySelector('[data-goal="donors-wrap"]').hidden = !(CAMPAIGN.donors > 0);
-  document.querySelector('.goal-track').setAttribute('aria-valuenow', pct);
+  let pct = 0;
+  function setGoal() {
+    pct = Math.min(100, Math.round(CAMPAIGN.raised / CAMPAIGN.goal * 100));
+    document.querySelector('[data-goal="goal"]').textContent = money(CAMPAIGN.goal);
+    document.querySelector('[data-goal="pct"]').textContent = pct + '%';
+    document.querySelector('[data-goal="donors"]').textContent = CAMPAIGN.donors;
+    const launched = CAMPAIGN.raised > 0;
+    document.querySelector('[data-goal="progress"]').hidden = !launched;
+    document.querySelector('[data-goal="launch"]').hidden = launched;
+    document.querySelector('[data-goal="launch"] strong').textContent = money(CAMPAIGN.goal);
+    document.querySelector('.goal-track').hidden = !launched;
+    document.querySelector('.goal-meta').hidden = !launched;   // before launch, the goal line already gives the end date
+    document.querySelector('[data-goal="donors-wrap"]').hidden = !(CAMPAIGN.donors > 0);
+    document.querySelector('.goal-track').setAttribute('aria-valuenow', pct);
+  }
+  setGoal();
   const raisedEl = document.querySelector('[data-goal="raised"]');
   const fill = document.querySelector('.goal-fill');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -518,11 +523,20 @@
     })(t0);
   }
 
+  // Live totals (staff update them at /give-admin). Wait briefly for them so the
+  // number counts up once; fall back to the CAMPAIGN values if the API is slow or down.
+  const totals = Promise.race([
+    fetch('/api/campaign', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+    new Promise(res => setTimeout(() => res(null), 2500))
+  ]).then(d => {
+    if (d && Number.isFinite(d.raised)) { CAMPAIGN.raised = d.raised; CAMPAIGN.donors = d.donors || 0; setGoal(); }
+  });
+
   // Reveal on scroll
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
     en.target.classList.add('visible');
-    if (en.target.classList.contains('goal-card')) runGoal();
+    if (en.target.classList.contains('goal-card')) totals.then(runGoal);
     io.unobserve(en.target);
   }), { threshold: 0.15 });
   document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
