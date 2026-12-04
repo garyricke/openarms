@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Re: OA Giving Campaign Info</title></head>
+<body style="margin:0; padding:24px; background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a2535; line-height:1.6;">
+  <div class="copy-control" style="max-width:600px; margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+    <button id="copy-btn" onclick="copyEmail()" style="display:inline-flex; align-items:center; gap:8px; background:#2A71B0; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy email
+    </button>
+    <span id="copy-status" style="font-size:13px; color:#4a5568;">Click, then paste into your email (formatting included).</span>
+  </div>
+  <div id="email-body" style="max-width:600px; margin:0; background:#ffffff;">
+    <p style="margin:0 0 16px;">Hi Heather,</p>
+    <p style="margin:0 0 16px;">Thank you, this is everything I needed! I&rsquo;m glad the meeting went well. Your answers are now on the giving page and the&nbsp;flier:</p>
+    <ul style="margin:0 0 16px; padding-left:22px;">
+      <li style="margin:0 0 6px;"><b>Venmo:</b> @Open-Arms2980, with a new QR code that opens your Venmo page. I scanned it to make sure it&nbsp;works.</li>
+      <li style="margin:0 0 6px;"><b>Mailing address:</b> 2980 Davis Road, Fairbanks, AK&nbsp;99709.</li>
+      <li style="margin:0 0 6px;"><b>Tax-deductible:</b> the page and flier now say Open Arms is a 501(c)(3) nonprofit, show the tax ID (EIN&nbsp;92-0169557) from your IRS letter, and say gifts are tax-deductible to the extent allowed by&nbsp;law.</li>
+      <li style="margin:0 0 6px;"><b>Goal:</b> $200,000 by April&nbsp;30. The page says &ldquo;Now through April&nbsp;30,&rdquo; so it still works as a holiday launch without ending in&nbsp;December.</li>
+      <li style="margin:0 0 6px;"><b>Gift amounts:</b> the $25&nbsp;/ $50&nbsp;/ $100&nbsp;/ $250 examples are&nbsp;gone.</li>
+      <li style="margin:0 0 6px;"><b>Tracy&rsquo;s story:</b> a short quote is featured, with a &ldquo;Read Tracy&rsquo;s full story&rdquo; link that opens her whole letter, word for&nbsp;word.</li>
+    </ul>
+    <p style="margin:0 0 16px;">All of the SAMPLE tags are gone. The only placeholders left are the&nbsp;photos.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr>
+      <td bgcolor="#2A71B0" style="background-color:#2A71B0; border-radius:8px; padding:12px 22px;">
+        <a href="https://openarmsfairbanks.org/give" style="color:#ffffff; text-decoration:none; font-weight:600; font-size:15px;"><font color="#ffffff">See the updated giving page &rarr;</font></a>
+      </td></tr></table>
+    <p style="margin:0 0 10px;">The password is the same as before. A few last&nbsp;questions:</p>
+    <ol style="margin:0 0 16px; padding-left:22px;">
+      <li style="margin:0 0 6px;"><b>Photos.</b> Send them whenever they&rsquo;re ready. A welcoming photo at the door and a classroom photo would replace the two main images. Please only use photos of children whose parents have given&nbsp;permission.</li>
+      <li style="margin:0 0 6px;"><b>Tracy.</b> Is she comfortable with her first name and her full story being on the public page? Would she like her last name or her son&rsquo;s years at Open&nbsp;Arms&nbsp;added?</li>
+      <li style="margin:0 0 6px;"><b>Progress bar.</b> For now the page shows the $200,000 goal by itself. Once gifts come in, it can show a progress bar (&ldquo;$X raised&rdquo;). Would you like that? If so, who could send me the running total, and how often? Weekly would work&nbsp;well.</li>
+      <li style="margin:0 0 6px;"><b>Thank-you receipts.</b> The IRS asks charities to give donors a written acknowledgment for any single gift of $250 or more. Who will send those? I&rsquo;m happy to design a simple thank-you letter or email you can&nbsp;reuse.</li>
+      <li style="margin:0 0 6px;"><b>Launch timing.</b> Would you like to go live now with the placeholder photos, so the campaign starts during the holidays, and swap the photos in later? Or wait for the real&nbsp;photos?</li>
+    </ol>
+    <p style="margin:0 0 16px;">When you&rsquo;re ready to launch, I&rsquo;ll add &ldquo;Support Us&rdquo; to the site menu, make the page public, and send you the print-ready flier and the Facebook&nbsp;image.</p>
+    <p style="margin:0 0 16px;">This is going to be a wonderful&nbsp;campaign!</p>
+    <p style="margin:0 0 4px;">Blessings,</p>
+    <p style="margin:0;"><b>Gary Ricke</b><br><font color="#4a5568">Orbis Design</font></p>
+  </div>
+  <script>
+    function setStatus(m,ok){var s=document.getElementById('copy-status');s.textContent=m;s.style.color=ok?'#1a7f37':'#b42318';}
+    function selectFallback(el){try{var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();setStatus(ok?'✓ Copied — paste into your email':'Press ⌘C to copy the selected email',ok);}catch(e){setStatus('Select the email and press ⌘C',false);}}
+    function copyEmail(){var el=document.getElementById('email-body');if(navigator.clipboard&&window.ClipboardItem){var d=[new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})];navigator.clipboard.write(d).then(function(){setStatus('✓ Copied — paste into your email (formatting included)',true);},function(){selectFallback(el);});}else{selectFallback(el);}}
+  </script>
+</body></html>
