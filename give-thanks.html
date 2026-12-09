@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Donor Thank-You · Open Arms</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://openarmsfairbanks.org/give-thanks" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root { --green:#7BC07E; --green-d:#2F8033; --blue:#2A71B0; --blue-d:#1E5A8E; --red:#E94E41; --yellow:#F5C518; --black:#1A1A1A; --cream:#F9F6F0; --gray:#6B7280; --line:#E6E8EB; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Open Sans', system-ui, sans-serif; color: var(--black); background: var(--cream); line-height: 1.5; }
+    h1, h2, h3 { font-family: 'Nunito', sans-serif; text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    svg { flex: none; }
+
+    header.top { background: linear-gradient(135deg, #1A1A1A 0%, #1d5a96 100%); color: #fff; padding: 28px 24px 30px; }
+    header.top .wrap { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+    .eyebrow { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); margin-bottom: 4px; }
+    header.top h1 { font-size: 30px; font-weight: 900; line-height: 1.15; }
+    header.top p { color: rgba(255,255,255,.8); font-size: 15px; max-width: 620px; margin-top: 6px; }
+    header.top nav { display: flex; gap: 18px; font-size: 14px; }
+    header.top nav a { color: #fff; opacity: .85; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    header.top nav a:hover { opacity: 1; text-decoration: underline; }
+    header.top nav svg { width: 16px; height: 16px; }
+
+    .app { max-width: 1240px; margin: 0 auto; padding: 28px 24px 60px; display: grid; grid-template-columns: 380px 1fr; gap: 28px; align-items: start; }
+    .panel { background: #fff; border-radius: 20px; padding: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.06); position: sticky; top: 20px; }
+    .panel h2 { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+    .panel .sub { color: var(--gray); font-size: 13.5px; margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; margin-bottom: 5px; }
+    .field label .opt { font-weight: 600; color: var(--gray); }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 13px; border: 2px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; background: #fff; }
+    .field textarea { resize: vertical; min-height: 64px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--blue); }
+    .money { position: relative; }
+    .money span { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--gray); font-weight: 600; }
+    .money input { padding-left: 26px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .group-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); margin: 20px 0 10px; padding-top: 16px; border-top: 1px solid #EEF0F2; }
+    .hint { font-size: 12.5px; color: var(--gray); margin-top: 4px; }
+    .pending { background: #FFF6D6; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #5C4A00; margin-bottom: 12px; display: flex; gap: 8px; }
+    .pending svg { width: 18px; height: 18px; margin-top: 1px; }
+    .privacy { display: flex; gap: 8px; font-size: 12.5px; color: var(--gray); margin-top: 16px; }
+    .privacy svg { width: 16px; height: 16px; margin-top: 2px; }
+
+    .how { background: #fff; border-radius: 20px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+    .how h3 { font-size: 16px; font-weight: 900; margin-bottom: 8px; }
+    .how ol { padding-left: 20px; font-size: 14px; color: #374151; display: grid; gap: 4px; }
+    .how .irs { margin-top: 10px; font-size: 13.5px; color: #374151; background: #EEF5FB; border-radius: 10px; padding: 10px 12px; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; background: #ECE7DD; padding: 5px; border-radius: 14px; width: max-content; max-width: 100%; }
+    .tab { border: 0; background: transparent; padding: 9px 16px; border-radius: 10px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; color: #4B5563; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .tab svg { width: 18px; height: 18px; }
+    .tab[aria-selected="true"] { background: #fff; color: var(--black); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 10px; padding: 11px 16px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer; background: var(--blue); color: #fff; }
+    .btn:hover { background: var(--blue-d); }
+    .btn.ghost { background: #fff; color: var(--blue); box-shadow: inset 0 0 0 2px #D5E3F1; }
+    .btn.ghost:hover { background: #F3F8FD; }
+    .btn svg { width: 18px; height: 18px; }
+    .status { font-size: 14px; font-weight: 600; min-height: 20px; }
+    .status.ok { color: var(--green-d); }
+    .status.err { color: var(--red); }
+
+    .subject { background: #fff; border-radius: 12px; padding: 10px 14px; font-size: 14px; margin-bottom: 12px; border: 1px solid var(--line); }
+    .subject b { color: var(--gray); font-weight: 600; margin-right: 6px; }
+
+    .sheet { background: #fff; border-radius: 6px; box-shadow: 0 14px 40px rgba(0,0,0,.10); }
+    .email-sheet { padding: 28px; }
+    .letter-sheet { padding: 0.75in 0.85in; max-width: 8.5in; min-height: 11in; }
+
+    /* placeholders: highlighted in the preview */
+    .ph { background: #FFE88A; color: #4A3B00; border-radius: 4px; padding: 0 4px; font-weight: 600; font-style: normal; }
+
+    [hidden] { display: none !important; }
+
+    /* the printed letter */
+    .letter { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a; font-size: 12pt; line-height: 1.55; }
+    .letter .lh { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid var(--blue); padding-bottom: 14px; margin-bottom: 26px; }
+    .letter .lh img { width: 170px; display: block; }
+    .letter .lh .org { text-align: right; font-family: 'Open Sans', sans-serif; font-size: 9pt; color: #4B5563; line-height: 1.5; }
+    .letter .date { margin-bottom: 18px; }
+    .letter .addr { margin-bottom: 22px; white-space: pre-line; }
+    .letter p { margin-bottom: 12pt; }
+    .letter .verse { font-style: italic; color: #374151; border-left: 3px solid var(--green); padding-left: 14px; margin: 16pt 0; }
+    .letter .verse span { font-style: normal; display: block; font-size: 10pt; color: #6B7280; margin-top: 2px; }
+    .letter .receipt { border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 12pt 14pt; margin: 18pt 0; font-family: 'Open Sans', sans-serif; font-size: 10pt; }
+    .letter .receipt h4 { font-family: 'Nunito', sans-serif; font-size: 10pt; letter-spacing: 1.2px; text-transform: uppercase; color: var(--blue); margin-bottom: 6pt; }
+    .letter .receipt table { border-collapse: collapse; margin-bottom: 8pt; }
+    .letter .receipt td { padding: 2pt 18pt 2pt 0; vertical-align: top; }
+    .letter .receipt td:first-child { color: #6B7280; }
+    .letter .receipt .legal { color: #374151; font-size: 9pt; line-height: 1.5; }
+    .letter .sign { margin-top: 18pt; }
+    .letter .sign .space { height: 44pt; }
+
+    #print-root { display: none; }
+    @page { size: letter; margin: 0.6in 0.75in; }
+    @media print {
+      body { background: #fff; }
+      header.top, .app { display: none !important; }
+      #print-root { display: block; font-size: 11pt; line-height: 1.45; }
+      #print-root .lh { margin-bottom: 18pt; padding-bottom: 10pt; }
+      #print-root .date { margin-bottom: 12pt; }
+      #print-root .addr { margin-bottom: 14pt; }
+      #print-root p { margin-bottom: 9pt; }
+      #print-root .verse { margin: 11pt 0; }
+      #print-root .receipt { margin: 12pt 0; padding: 10pt 12pt; }
+      #print-root .sign { margin-top: 12pt; break-inside: avoid; }
+      #print-root .sign .space { height: 36pt; }
+      .ph { background: none; color: inherit; padding: 0; }
+    }
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .panel { position: static; }
+      .letter-sheet { padding: 0.5in; min-height: 0; }
+    }
+    @media (max-width: 520px) {
+      .email-sheet { padding: 18px; }
+      .letter .lh { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .letter .lh .org { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Keep Our Arms Open · Staff</div>
+      <h1>Donor thank-you letter and&nbsp;email</h1>
+      <p>Fill in the gift, then copy the email or print the letter. The receipt section covers what the IRS asks for, so this one note does&nbsp;both.</p>
+    </div>
+    <nav>
+      <a href="/give-admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Update the&nbsp;total</a>
+      <a href="/give"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Giving&nbsp;page</a>
+    </nav>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="panel">
+    <h2>The&nbsp;gift</h2>
+    <p class="sub">Everything you type shows up in the preview right&nbsp;away.</p>
+
+    <div class="field">
+      <label for="donor">Donor name</label>
+      <input id="donor" autocomplete="off" placeholder="e.g. Sarah and Mike Johnson" />
+    </div>
+    <div class="field">
+      <label for="greeting">Greeting name <span class="opt">(optional)</span></label>
+      <input id="greeting" autocomplete="off" placeholder="e.g. Sarah and Mike" />
+      <p class="hint">Used after &ldquo;Dear.&rdquo; Leave blank to use the donor&nbsp;name.</p>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="amount">Amount</label>
+        <div class="money"><span>$</span><input id="amount" inputmode="decimal" autocomplete="off" placeholder="250" /></div>
+      </div>
+      <div class="field">
+        <label for="date">Date received</label>
+        <input id="date" type="date" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="method">Given by</label>
+        <select id="method">
+          <option>Venmo</option>
+          <option>Check</option>
+          <option>Cash</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field" id="checkno-wrap" hidden>
+        <label for="checkno">Check no. <span class="opt">(optional)</span></label>
+        <input id="checkno" autocomplete="off" inputmode="numeric" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="address">Mailing address <span class="opt">(letter only, optional)</span></label>
+      <textarea id="address" autocomplete="off" placeholder="Street&#10;City, State ZIP"></textarea>
+    </div>
+
+    <div class="group-title">Signed by</div>
+    <div class="pending" id="signer-pending">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      <span>Who signs the thank-yous hasn&rsquo;t been decided yet. Type a name and title here, and this computer will remember&nbsp;them.</span>
+    </div>
+    <div class="field">
+      <label for="signer">Name</label>
+      <input id="signer" autocomplete="off" placeholder="e.g. Tina Ingram" />
+    </div>
+    <div class="field">
+      <label for="title">Title</label>
+      <input id="title" autocomplete="off" placeholder="e.g. Director" />
+    </div>
+
+    <p class="privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>Nothing is sent or saved online. Donor details stay on this page until you close it; only the signer&rsquo;s name and title are remembered on this&nbsp;computer.</span>
+    </p>
+  </aside>
+
+  <main>
+    <section class="how">
+      <h3>How to send a&nbsp;thank-you</h3>
+      <ol>
+        <li>Fill in the gift&nbsp;details.</li>
+        <li><b>By email:</b> start a new email to the donor, click <b>Copy subject</b> and paste it, then click <b>Copy email</b> and paste it into the body. The logo and formatting come&nbsp;along.</li>
+        <li><b>By mail:</b> open the <b>Printed letter</b> tab, click <b>Print letter</b> (or save it as a PDF), sign it and mail&nbsp;it.</li>
+      </ol>
+      <p class="irs"><b>Required for $250 or more.</b> The IRS asks charities to give a written acknowledgment for any single gift of $250 or more, sent by the time the donor files their taxes. The receipt box in this note covers it. We recommend sending one for every gift, large or&nbsp;small.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-email" aria-selected="true" aria-controls="pane-email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email
+      </button>
+      <button class="tab" role="tab" id="tab-letter" aria-selected="false" aria-controls="pane-letter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Printed letter
+      </button>
+    </div>
+
+    <section id="pane-email" role="tabpanel">
+      <div class="actions">
+        <button class="btn ghost" id="copy-subject" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy subject
+        </button>
+        <button class="btn" id="copy-email" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy email
+        </button>
+        <span class="status" id="email-status" role="status"></span>
+      </div>
+      <div class="subject"><b>Subject</b><span id="subject-text"></span></div>
+      <div class="sheet email-sheet"><div id="email-out"></div></div>
+    </section>
+
+    <section id="pane-letter" role="tabpanel" hidden>
+      <div class="actions">
+        <button class="btn" id="print-letter" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print letter
+        </button>
+        <span class="status" id="letter-status" role="status"></span>
+      </div>
+      <div class="sheet letter-sheet"><div id="letter-out" class="letter"></div></div>
+    </section>
+  </main>
+</div>
+
+<div id="print-root" class="letter"></div>
+
+<script>
+  const ORG = {
+    name: 'Open Arms Child Development Center',
+    street: '2980 Davis Road',
+    city: 'Fairbanks, AK 99709',
+    phone: '(907) 455-9466',
+    ein: '92-0169557',
+    campaign: 'Keep Our Arms Open',
+    goal: '$200,000',
+    goalDate: 'April 30',
+    logo: 'https://res.cloudinary.com/dsbllwpbh/image/upload/f_png,q_auto,w_360/v1796782110/openarms/logo-black-tag.png',
+    site: 'https://openarmsfairbanks.org',
+  };
+  const SUBJECT = 'Thank you for keeping our arms open';
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const nb = (s) => esc(s).replace(/ /g, '&nbsp;');
+
+  // Remember only the signer on this computer.
+  for (const k of ['signer', 'title']) {
+    const v = localStorage.getItem('oa-thanks-' + k);
+    if (v) $(k).value = v;
+    $(k).addEventListener('input', () => localStorage.setItem('oa-thanks-' + k, $(k).value.trim()));
+  }
+  $('date').valueAsDate = new Date(new Date().getTime() - new Date().getTimezoneOffset() * 60000);
+
+  function fmtAmount(raw) {
+    const n = Number(String(raw).replace(/[$,\s]/g, ''));
+    if (!raw || !Number.isFinite(n) || n <= 0) return '';
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  }
+  function fmtDate(v) {
+    if (!v) return '';
+    const [y, m, d] = v.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  }
+  const todayLong = () => new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+  function read() {
+    const method = $('method').value;
+    const checkno = $('checkno').value.trim();
+    return {
+      donor: $('donor').value.trim(),
+      greeting: $('greeting').value.trim() || $('donor').value.trim(),
+      amount: fmtAmount($('amount').value),
+      date: fmtDate($('date').value),
+      method: method === 'Check' && checkno ? 'Check no. ' + checkno : method,
+      address: $('address').value.trim(),
+      signer: $('signer').value.trim(),
+      title: $('title').value.trim(),
+    };
+  }
+  const LABELS = { donor: 'donor name', amount: 'amount', date: 'date received', signer: 'signer’s name', title: 'signer’s title' };
+  const missing = (d) => Object.keys(LABELS).filter((k) => !d[k]);
+
+  // value, or a highlighted placeholder (mode 'preview') / bracketed text (mode 'plain')
+  const v = (val, ph, mode) => val ? (mode === 'nb' ? nb(val) : esc(val)) : '<em class="ph">[' + esc(ph) + ']</em>';
+
+  /* ── Email (table-based so it survives Gmail and Outlook) ── */
+  function emailHTML(d) {
+    const P = 'margin:0 0 16px;';
+    return `<div style="max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1a2535;font-size:15px;line-height:1.6;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;"><tr><td><img src="${ORG.logo}" width="170" alt="Open Arms Child Development Center" style="display:block;width:170px;max-width:100%;height:auto;border:0;"></td></tr></table>
+<p style="${P}">Dear ${v(d.greeting, 'Donor name')},</p>
+<p style="${P}">Thank you for your generous gift of ${v(d.amount, 'Amount')} to Open&nbsp;Arms. Your support is helping us keep our arms open for the Fairbanks families still to&nbsp;come.</p>
+<p style="${P}">Your gift is part of ${ORG.campaign}, our campaign to raise ${ORG.goal} by ${nb(ORG.goalDate)} for a reserve that helps cover our monthly expenses. That steady footing lets our teachers keep doing what they do best: caring for children, nurturing their faith and showing them the love of Jesus every&nbsp;day.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;"><tr><td bgcolor="#7BC07E" width="3" style="background-color:#7BC07E;width:3px;font-size:0;line-height:0;">&nbsp;</td><td style="padding:2px 0 2px 14px;color:#374151;"><i>&ldquo;Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful&nbsp;giver.&rdquo;</i><br><font color="#6b7280" style="font-size:13px;">2&nbsp;Corinthians&nbsp;9:7</font></td></tr></table>
+<p style="${P}">We are so grateful for you. Thank you for being part of the Open Arms&nbsp;family.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 20px;"><tr><td bgcolor="#dce3ed" style="background-color:#dce3ed;padding:1px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td bgcolor="#f5f8fb" style="background-color:#f5f8fb;padding:14px 18px;font-size:14px;line-height:1.55;">
+<font color="#2A71B0" style="font-size:12px;letter-spacing:1px;"><b>YOUR GIFT RECEIPT</b></font><br>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 8px;font-size:14px;">
+<tr><td style="padding:1px 16px 1px 0;"><font color="#6b7280">Donor</font></td><td>${v(d.donor, 'Donor name')}</td></tr>
+<tr><td style="padding:1px 16px 1px 0;"><font color="#6b7280">Amount</font></td><td>${v(d.amount, 'Amount')}</td></tr>
+<tr><td style="padding:1px 16px 1px 0;"><font color="#6b7280">Date received</font></td><td>${v(d.date, 'Date received')}</td></tr>
+<tr><td style="padding:1px 16px 1px 0;"><font color="#6b7280">Given by</font></td><td>${esc(d.method)}</td></tr>
+</table>
+<font color="#374151" style="font-size:13px;">No goods or services were provided in exchange for this gift. ${ORG.name} is a tax-exempt 501(c)(3) nonprofit organization, EIN&nbsp;${ORG.ein}. Please keep this email for your tax&nbsp;records.</font>
+</td></tr></table></td></tr></table>
+<p style="margin:0 0 4px;">With gratitude,</p>
+<p style="margin:0;"><b>${v(d.signer, 'Signer name')}</b><br>${v(d.title, 'Title')}<br>${ORG.name}<br><font color="#6b7280">${nb(ORG.street)}, ${nb(ORG.city)} &middot; ${nb(ORG.phone)}</font></p>
+</div>`;
+  }
+  function emailText(d) {
+    const b = (val, ph) => val || '[' + ph + ']';
+    return `Dear ${b(d.greeting, 'Donor name')},
+
+Thank you for your generous gift of ${b(d.amount, 'Amount')} to Open Arms. Your support is helping us keep our arms open for the Fairbanks families still to come.
+
+Your gift is part of ${ORG.campaign}, our campaign to raise ${ORG.goal} by ${ORG.goalDate} for a reserve that helps cover our monthly expenses. That steady footing lets our teachers keep doing what they do best: caring for children, nurturing their faith and showing them the love of Jesus every day.
+
+"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver." (2 Corinthians 9:7)
+
+We are so grateful for you. Thank you for being part of the Open Arms family.
+
+YOUR GIFT RECEIPT
+Donor: ${b(d.donor, 'Donor name')}
+Amount: ${b(d.amount, 'Amount')}
+Date received: ${b(d.date, 'Date received')}
+Given by: ${d.method}
+No goods or services were provided in exchange for this gift. ${ORG.name} is a tax-exempt 501(c)(3) nonprofit organization, EIN ${ORG.ein}. Please keep this email for your tax records.
+
+With gratitude,
+${b(d.signer, 'Signer name')}
+${b(d.title, 'Title')}
+${ORG.name}
+${ORG.street}, ${ORG.city} · ${ORG.phone}`;
+  }
+
+  /* ── Printed letter ── */
+  function letterHTML(d) {
+    return `<div class="lh"><img src="${ORG.logo}" alt="Open Arms Child Development Center"><div class="org">${ORG.name}<br>${nb(ORG.street)}<br>${nb(ORG.city)}<br>${nb(ORG.phone)}</div></div>
+<div class="date">${nb(todayLong())}</div>
+<div class="addr">${d.donor || d.address ? esc([d.donor, d.address].filter(Boolean).join('\n')) : '<em class="ph">[Donor name and address]</em>'}</div>
+<p>Dear ${v(d.greeting, 'Donor name')},</p>
+<p>Thank you for your generous gift of ${v(d.amount, 'Amount')} to Open&nbsp;Arms. Your support is helping us keep our arms open for the Fairbanks families still to&nbsp;come.</p>
+<p>Your gift is part of ${ORG.campaign}, our campaign to raise ${ORG.goal} by ${nb(ORG.goalDate)} for a reserve that helps cover our monthly expenses. That steady footing lets our teachers keep doing what they do best: caring for children, nurturing their faith and showing them the love of Jesus every&nbsp;day.</p>
+<div class="verse">&ldquo;Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful&nbsp;giver.&rdquo;<span>2&nbsp;Corinthians&nbsp;9:7</span></div>
+<p>We are so grateful for you. Thank you for being part of the Open Arms&nbsp;family.</p>
+<div class="receipt"><h4>Your gift receipt</h4>
+<table><tr><td>Donor</td><td>${v(d.donor, 'Donor name')}</td></tr><tr><td>Amount</td><td>${v(d.amount, 'Amount')}</td></tr><tr><td>Date received</td><td>${v(d.date, 'Date received')}</td></tr><tr><td>Given by</td><td>${esc(d.method)}</td></tr></table>
+<div class="legal">No goods or services were provided in exchange for this gift. ${ORG.name} is a tax-exempt 501(c)(3) nonprofit organization, EIN&nbsp;${ORG.ein}. Please keep this letter for your tax&nbsp;records.</div></div>
+<div class="sign">With gratitude,<div class="space"></div>${v(d.signer, 'Signer name')}<br>${v(d.title, 'Title')}<br>${ORG.name}</div>`;
+  }
+
+  function render() {
+    $('checkno-wrap').hidden = $('method').value !== 'Check';
+    const d = read();
+    $('subject-text').textContent = SUBJECT;
+    $('email-out').innerHTML = emailHTML(d);
+    const L = letterHTML(d);
+    $('letter-out').innerHTML = L;
+    $('print-root').innerHTML = L;
+    $('signer-pending').hidden = !!(d.signer && d.title);
+    for (const id of ['email-status', 'letter-status']) { $(id).textContent = ''; $(id).className = 'status'; }
+  }
+  document.querySelectorAll('input, select, textarea').forEach((el) => el.addEventListener('input', render));
+
+  function say(id, msg, ok) { const s = $(id); s.textContent = msg; s.className = 'status ' + (ok ? 'ok' : 'err'); }
+  function blockIfMissing(id) {
+    const m = missing(read());
+    if (!m.length) return false;
+    say(id, 'Please fill in the ' + m.map((k) => LABELS[k]).join(', ') + ' first.', false);
+    return true;
+  }
+
+  async function copyRich(html, text, statusId, okMsg) {
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' }),
+        })]);
+      } else {
+        throw new Error('no clipboard');
+      }
+      say(statusId, okMsg, true);
+    } catch {
+      // Fallback: select the preview so Ctrl/Cmd+C copies it with formatting.
+      const r = document.createRange(); r.selectNodeContents($('email-out'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      const ok = document.execCommand('copy'); sel.removeAllRanges();
+      say(statusId, ok ? okMsg : 'Select the email below and press Ctrl+C (Cmd+C on a Mac).', ok);
+    }
+  }
+
+  $('copy-subject').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(SUBJECT); say('email-status', 'Subject copied. Paste it into the subject line.', true); }
+    catch { say('email-status', 'Copy this subject: ' + SUBJECT, false); }
+  });
+  $('copy-email').addEventListener('click', () => {
+    if (blockIfMissing('email-status')) return;
+    const d = read();
+    copyRich(emailHTML(d), emailText(d), 'email-status', 'Email copied. Paste it into the body of your email.');
+  });
+  $('print-letter').addEventListener('click', () => {
+    if (blockIfMissing('letter-status')) return;
+    window.print();
+  });
+
+  function showTab(which) {
+    const email = which === 'email';
+    $('tab-email').setAttribute('aria-selected', email);
+    $('tab-letter').setAttribute('aria-selected', !email);
+    $('pane-email').hidden = !email;
+    $('pane-letter').hidden = email;
+  }
+  $('tab-email').addEventListener('click', () => showTab('email'));
+  $('tab-letter').addEventListener('click', () => showTab('letter'));
+
+  render();
+</script>
+</body>
+</html>
