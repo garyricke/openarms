@@ -134,6 +134,31 @@
     .trust-card .num { font-family: 'Nunito', sans-serif; font-size: 42px; font-weight: 900; line-height: 1; }
     .trust-card .label { font-size: 14px; opacity: 0.85; margin-top: 6px; font-weight: 500; }
 
+    /* ── GIVING PROMO ───────────────────────────────────── */
+    #give-promo { padding: 80px 0 16px; background: var(--white); }
+    .give-card { display: grid; grid-template-columns: 5fr 6fr; background: var(--cream); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); }
+    .give-card .photo { position: relative; min-height: 360px; }
+    .give-card .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .give-card .body { padding: 48px 52px; display: flex; flex-direction: column; justify-content: center; }
+    .give-card .section-label { color: var(--red); display: inline-flex; align-items: center; gap: 8px; }
+    .give-card .section-label svg { width: 18px; height: 18px; }
+    .give-card h2 { font-size: clamp(26px, 3.2vw, 36px); font-weight: 900; line-height: 1.15; margin-bottom: 14px; text-wrap: balance; }
+    .give-card h2 span { color: var(--blue); }
+    .give-card p { font-size: 17px; color: #4B5563; line-height: 1.7; margin-bottom: 22px; text-wrap: pretty; }
+    .give-goal { margin-bottom: 26px; }
+    .give-goal .fig { font-family: 'Nunito', sans-serif; font-size: 15px; color: var(--gray); font-weight: 700; }
+    .give-goal .fig strong { font-size: 28px; font-weight: 900; color: #2F8033; margin: 0 4px; }
+    .give-goal .track { height: 12px; background: #E6E1D6; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .give-goal .fill { height: 100%; width: 0; background: #2F8033; border-radius: 999px; transition: width 1s ease; }
+    .give-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .give-btns .btn-ghost { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+    @media (max-width: 900px) {
+      .give-card { grid-template-columns: 1fr; }
+      .give-card .photo { min-height: 240px; }
+      .give-card .body { padding: 32px 26px; }
+      #give-promo { padding: 56px 0 8px; }
+    }
+
     /* ── PHILOSOPHY ─────────────────────────────────────── */
     #philosophy { padding: 96px 0; background: var(--white); }
     #philosophy .container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
@@ -674,6 +699,38 @@
       </div>
       <div class="num">NAEYC</div>
       <div class="label">Nationally Accredited</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ GIVING PROMO ═══════════════════════════ -->
+<section id="give-promo">
+  <div class="container">
+    <div class="give-card fade-up">
+      <div class="photo">
+        <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_fill,g_auto,w_900,h_720/v1795548040/openarms/give-welcome.jpg"
+             srcset="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_fill,g_auto,w_600,h_480/v1795548040/openarms/give-welcome.jpg 600w, https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_fill,g_auto,w_900,h_720/v1795548040/openarms/give-welcome.jpg 900w, https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_fill,g_auto,w_1300,h_1040/v1795548040/openarms/give-welcome.jpg 1300w"
+             sizes="(max-width: 900px) 100vw, 520px" alt="A teacher welcoming children at Open Arms" loading="lazy" />
+      </div>
+      <div class="body">
+        <div class="section-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          Keep Our Arms Open
+        </div>
+        <h2>Give the next child the same <span>good start</span> yours&nbsp;had.</h2>
+        <p>For more than 25 years, Open Arms has helped Fairbanks children grow in body, mind and spirit. Your gift helps keep our doors open for the families still to&nbsp;come.</p>
+        <div class="give-goal" id="home-goal">
+          <div class="fig" id="home-goal-fig">Our goal: <strong>$200,000</strong> by April&nbsp;30</div>
+          <div class="track" id="home-goal-track" hidden><div class="fill" id="home-goal-fill"></div></div>
+        </div>
+        <div class="give-btns">
+          <a href="/give" class="btn btn-red">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            Give to Open&nbsp;Arms
+          </a>
+          <a href="/give#quote" class="btn btn-ghost">Read Tracy&rsquo;s&nbsp;story</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1771,6 +1828,19 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 document.querySelectorAll('.fade-up, [data-target]').forEach(el => io.observe(el));
+
+// Giving promo: live total from the campaign API (goal only until a total is saved)
+(function () {
+  const GOAL = 200000;
+  fetch('/api/campaign').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !(d.raised > 0)) return;
+    const pct = Math.min(100, Math.round(d.raised / GOAL * 100));
+    document.getElementById('home-goal-fig').innerHTML = '<strong>$' + Math.round(d.raised).toLocaleString('en-US') + '</strong> raised of $200,000 by April&nbsp;30';
+    document.getElementById('home-goal-track').hidden = false;
+    requestAnimationFrame(() => { document.getElementById('home-goal-fill').style.width = Math.max(pct, 2) + '%'; });
+  }).catch(() => {});
+})();
+
 
 // ── MOBILE NAV ─────────────────────────────────────────────────────────
 document.getElementById('hamburger').addEventListener('click', () => {
