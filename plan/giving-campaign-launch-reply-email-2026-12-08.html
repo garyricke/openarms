@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Giving campaign is live — reply to Heather (Dec 8)</title></head>
+<body style="margin:0; padding:24px; background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a2535; line-height:1.6;">
+  <div class="copy-control" style="max-width:600px; margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+    <button id="copy-btn" onclick="copyEmail()" style="display:inline-flex; align-items:center; gap:8px; background:#2A71B0; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy email
+    </button>
+    <span id="copy-status" style="font-size:13px; color:#4a5568;">Click, then paste into your email (formatting included).</span>
+  </div>
+  <div id="email-body" style="max-width:600px; margin:0; background:#ffffff;">
+    <p style="margin:0 0 16px;">Hi Heather,</p>
+    <p style="margin:0 0 16px;">Wonderful news, thank you! The giving page is now live and public. &ldquo;Support Us&rdquo; is in the website menu on computers and phones, so families can find it from any page of the&nbsp;site.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr>
+      <td bgcolor="#2A71B0" style="background-color:#2A71B0; border-radius:8px; padding:12px 22px;">
+        <a href="https://openarmsfairbanks.org/give" style="color:#ffffff; text-decoration:none; font-weight:600; font-size:15px;"><font color="#ffffff">See the live giving page &rarr;</font></a>
+      </td></tr></table>
+    <p style="margin:0 0 16px;">Please thank Tracy for us. Her story stays just as it is, with her first name only. It&rsquo;s the heart of the&nbsp;page.</p>
+    <p style="margin:0 0 16px;"><b>Photos.</b> Send them whenever they&rsquo;re ready, and I&rsquo;ll swap them in. A welcoming photo at the door and a classroom photo would replace the two main images. Please only use photos of children whose parents have given permission. Once I have them, I&rsquo;ll send you the print-ready flier and the Facebook image with your&nbsp;photos.</p>
+    <p style="margin:0 0 16px;"><b>Running total.</b> As gifts come in, you can update the total any time, from Venmo and checks combined. The giving page shows the progress as soon as you save. The password is the same as&nbsp;before.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr>
+      <td bgcolor="#2F8033" style="background-color:#2F8033; border-radius:8px; padding:12px 22px;">
+        <a href="https://openarmsfairbanks.org/give-admin" style="color:#ffffff; text-decoration:none; font-weight:600; font-size:15px;"><font color="#ffffff">Update the giving total &rarr;</font></a>
+      </td></tr></table>
+    <p style="margin:0 0 16px;"><b>One question left: thank-you receipts.</b> The IRS asks charities to give donors a written acknowledgment for any single gift of $250 or more. Who will send those? I&rsquo;m happy to design a simple thank-you letter or email you can&nbsp;reuse.</p>
+    <p style="margin:0 0 16px;">I&rsquo;m excited to see this campaign take&nbsp;off!</p>
+    <p style="margin:0 0 4px;">Blessings,</p>
+    <p style="margin:0;"><b>Gary Ricke</b><br><font color="#4a5568">Orbis Design</font></p>
+  </div>
+  <script>
+    function setStatus(m,ok){var s=document.getElementById('copy-status');s.textContent=m;s.style.color=ok?'#1a7f37':'#b42318';}
+    function selectFallback(el){try{var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();setStatus(ok?'✓ Copied — paste into your email':'Press ⌘C to copy the selected email',ok);}catch(e){setStatus('Select the email and press ⌘C',false);}}
+    function copyEmail(){var el=document.getElementById('email-body');if(navigator.clipboard&&window.ClipboardItem){var d=[new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})];navigator.clipboard.write(d).then(function(){setStatus('✓ Copied — paste into your email (formatting included)',true);},function(){selectFallback(el);});}else{selectFallback(el);}}
+  </script>
+</body></html>
