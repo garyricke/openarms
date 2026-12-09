@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Support Open Arms · Open Arms Child Development Center</title>
   <meta name="description" content="Help keep Open Arms strong for the next generation of Fairbanks families. Give by Venmo or by check." />
-  <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://openarmsfairbanks.org/give" />
 
   <link rel="icon" href="favicon.ico" />
@@ -34,7 +33,7 @@
       --shadow: 0 4px 24px rgba(0,0,0,0.10);
       --radius: 16px;
       --nav-h:  72px;
-      --bar-h:  44px;
+      --bar-h:  0px;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--bar-h) + 16px); }
@@ -61,14 +60,6 @@
     body.hide-samples .sample { outline: none; }
     body.hide-samples .sample-tag { display: none; }
 
-    /* ── PREVIEW BAR ─────────────────────────────────────── */
-    #preview-bar { position: fixed; top: 0; left: 0; right: 0; height: var(--bar-h); z-index: 1100; background: var(--yellow); color: #3D3200; display: flex; align-items: center; font-size: 13.5px; }
-    #preview-bar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
-    #preview-bar strong { font-family: 'Nunito', sans-serif; font-weight: 900; }
-    #preview-bar .msg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #preview-bar .actions { display: flex; gap: 8px; flex: none; }
-    #preview-bar button, #preview-bar a { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12.5px; background: rgba(0,0,0,0.08); color: #3D3200; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-    #preview-bar button:hover, #preview-bar a:hover { background: rgba(0,0,0,0.16); }
 
     /* ── NAV (matches main site) ─────────────────────────── */
     #nav { position: fixed; top: var(--bar-h); left: 0; right: 0; z-index: 1000; height: var(--nav-h); background: rgba(42,113,176,0.97); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.15); display: flex; align-items: center; }
@@ -200,9 +191,6 @@
       .section { padding: 64px 0; }
     }
     @media (max-width: 640px) {
-      #preview-bar .msg .long, #preview-bar .msg .sample-tag { display: none; }
-      #preview-bar { font-size: 12.5px; }
-      #preview-bar button, #preview-bar a { padding: 5px 9px; font-size: 11.5px; }
       .goal-card { grid-template-columns: 1fr; padding: 22px; }
       .venmo-body { grid-template-columns: 1fr; }
       .qr { margin: 0 auto; }
@@ -212,16 +200,6 @@
   </style>
 </head>
 <body>
-
-<!-- Preview bar: visible only while the page is a concept behind the gate. Remove at launch. -->
-<div id="preview-bar" role="note">
-  <div class="container">
-    <span class="msg"><strong>Preview.</strong> <span class="long">All details are confirmed. The photos are placeholders until the board sends real&nbsp;ones.</span></span>
-    <span class="actions">
-      <a href="give-flier">See the flier</a>
-    </span>
-  </div>
-</div>
 
 <nav id="nav">
   <div class="container">

@@ -92,8 +92,6 @@ export const config = {
     "/submissions.html",
     "/admin-video-interview-guide",
     "/admin-video-interview-guide.html",
-    "/give",
-    "/give.html",
     "/give-flier",
     "/give-flier.html",
     "/give-admin",
