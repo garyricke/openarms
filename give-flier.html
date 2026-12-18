@@ -50,7 +50,7 @@
     .f-photo { position: relative; height: 4.15in; flex: none; }
     .f-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
     .f-photo .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,90,142,0) 45%, rgba(30,90,142,0.55) 100%); }
-    .f-logo { position: absolute; top: 0.32in; left: 0.42in; background: #fff; border-radius: 14px; padding: 9px 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+    .f-logo { position: absolute; top: 0.32in; right: 0.42in; background: #fff; border-radius: 14px; padding: 9px 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
     .f-logo img { height: 0.5in; }
     .f-badge { position: absolute; right: 0.42in; bottom: -0.32in; background: var(--red); color: #fff; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 18px; border-radius: 999px; box-shadow: 0 6px 18px rgba(233,78,65,0.35); }
     .f-body { padding: 0.5in 0.55in 0; flex: 1; display: flex; flex-direction: column; }
@@ -80,10 +80,10 @@
     /* ── SOCIAL SQUARE: 1080 × 1080 shown at 50% ───────── */
     .social-scale { width: 400px; height: 400px; overflow: hidden; border-radius: 6px; box-shadow: 0 10px 40px rgba(15,30,50,0.18); }
     .social { width: 1080px; height: 1080px; transform: scale(0.37037); transform-origin: 0 0; position: relative; color: #fff; overflow: hidden; background: var(--blue-d); }
-    .social img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-    .social .ov { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,90,142,0.15) 0%, rgba(30,90,142,0.55) 38%, rgba(22,66,104,0.96) 64%); }
+    .social img.bg { position: absolute; top: 0; left: 0; width: 100%; height: 600px; object-fit: cover; object-position: 12% 50%; }
+    .social .ov { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,66,104,0) 0%, rgba(22,66,104,0.1) 24%, rgba(22,66,104,0.9) 42%, rgb(22,66,104) 54%); }
     .social .content { position: absolute; left: 72px; right: 72px; bottom: 64px; }
-    .social .logo { position: absolute; top: 56px; left: 64px; background: #fff; border-radius: 24px; padding: 16px 24px; }
+    .social .logo { position: absolute; top: 48px; right: 48px; background: #fff; border-radius: 24px; padding: 16px 24px; }
     .social .logo img { height: 72px; }
     .social .tag { display: inline-block; background: var(--red); font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 3px; text-transform: uppercase; padding: 12px 26px; border-radius: 999px; margin-bottom: 24px; }
     .social h2 { font-size: 84px; line-height: 1.02; font-weight: 900; margin-bottom: 22px; }
@@ -128,7 +128,7 @@
 
 <div class="toolbar">
   <div class="in">
-    <span><strong>Preview.</strong> All details are confirmed. The photos are placeholders until the board sends real&nbsp;ones.</span>
+    <span><strong>Preview.</strong> All details are confirmed. These are sample photo&nbsp;choices.</span>
     <span class="actions">
       <button type="button" class="primary" onclick="window.print()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -155,7 +155,7 @@
       <div class="flier-scale">
         <article class="flier" aria-label="Printable flier">
           <div class="f-photo">
-            <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_1700/v1795548040/openarms/give-welcome.jpg" alt="A parent and child arrive at Open Arms and are welcomed at the door" />
+            <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_2096/v1797375957/openarms/pro-front-door-wide.jpg" alt="Two smiling children run in through the Open Arms front door" />
             <div class="shade"></div>
             <div class="f-logo"><img src="images/open-arms-logo-black-letters-with-tag.png" alt="Open Arms Child Development Center" /></div>
             <div class="f-badge"><span data-config="campaignName">Keep Our Arms Open</span></div>
@@ -202,7 +202,7 @@
       <p class="label">Facebook &amp; email &middot; 1080 &times; 1080</p>
       <div class="social-scale">
         <div class="social" aria-label="Square social image">
-          <img class="bg" src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_1200/v1795548043/openarms/give-classroom.jpg" alt="" />
+          <img class="bg" src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_1600/v1797375957/openarms/pro-front-door-wide.jpg" alt="" />
           <div class="ov"></div>
           <div class="logo"><img src="images/open-arms-logo-black-letters-with-tag.png" alt="Open Arms Child Development Center" /></div>
           <div class="content">
@@ -221,8 +221,8 @@
       <div class="notes">
         <h3>Notes for the board</h3>
         <ul>
-          <li>The QR code opens the giving page, which is password-protected while we review it. It will work for everyone once the page goes&nbsp;live.</li>
-          <li>The photos are placeholders. Once the board sends real ones, Gary will send a print-ready PDF and a downloadable image for Facebook and&nbsp;email.</li>
+          <li>The QR code opens the live giving&nbsp;page.</li>
+          <li>These are sample photo choices. Once the board picks, Gary will send a print-ready PDF and a downloadable image for Facebook and&nbsp;email.</li>
         </ul>
       </div>
     </div>
